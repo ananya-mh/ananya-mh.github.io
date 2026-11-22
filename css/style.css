@@ -50,6 +50,16 @@ section {
 
 section.visible { display: block; }
 
+/* visible keyboard focus everywhere; mouse clicks don't show a ring */
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* headings focused programmatically after a view change don't need a ring */
+[tabindex="-1"]:focus { outline: none; }
+
 @keyframes fadein {
   from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -95,6 +105,7 @@ section.visible { display: block; }
 }
 
 .home-links a {
+  align-self: flex-start; /* keep the focus ring around the text, not the full column */
   color: var(--muted);
   text-decoration: none;
   transition: color 0.15s;
@@ -299,15 +310,13 @@ section.visible { display: block; }
 
 /* ── Project detail ── */
 
-.back-to-work,
-.back-to-skills {
+.back-to-work {
   color: var(--muted);
   text-decoration: none;
   transition: color 0.15s;
 }
 
-.back-to-work:hover,
-.back-to-skills:hover { color: var(--ink); }
+.back-to-work:hover { color: var(--ink); }
 
 .detail-title {
   font-size: 1.8rem;
@@ -396,8 +405,9 @@ section.visible { display: block; }
   padding: 0.15rem 0.5rem;
 }
 
-.project-item[data-project] { cursor: pointer; }
-.project-item[data-project]:hover .project-name { color: var(--accent); }
+.project-item.is-linked { cursor: pointer; }
+.project-item.is-linked:hover .project-name,
+.project-item.is-linked:focus-visible .project-name { color: var(--accent); }
 
 /* ── Research ── */
 
@@ -591,9 +601,17 @@ footer {
   transition: border-color 0.15s, color 0.15s;
 }
 
+.popup-box :focus-visible { outline-color: #2d3138; }
+
 .popup-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+/* ── Reduced motion ── */
+
+@media (prefers-reduced-motion: reduce) {
+  section { animation: none; }
 }
 
 /* ── Responsive ── */
@@ -601,4 +619,13 @@ footer {
 @media (max-width: 480px) {
   .home-name { font-size: 2rem; }
   .page { padding: 2.5rem 1.4rem 5rem; }
+  nav { flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+  /* on narrow screens the floated portrait squeezed the intro into one-word lines */
+  .portrait {
+    float: none;
+    display: block;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 1.6rem;
+  }
 }

@@ -23,7 +23,10 @@
   <section id="home" class="visible">
     <h1 class="home-name">Ananya</h1>
     <p class="home-tagline">software engineer · northeastern university</p>
-    <img src="img.jpeg" alt="Ananya Hegde" class="portrait"/>
+    <picture>
+      <source srcset="portrait.webp" type="image/webp">
+      <img src="portrait.jpg" alt="Ananya Hegde" class="portrait" width="300" height="300" fetchpriority="high"/>
+    </picture>
     <div class="home-intro">
       <p> Hi.</p>
       <p> I'm a Computer Science graduate from Northeastern University, curious about how things work behind the scenes. <br>
@@ -38,7 +41,7 @@
     <div class="home-links">
       <a href="#" data-section="work">selected projects →</a>
       <a href="#" data-section="contact">get in touch →</a>
-      <a href="#" id="catTrigger">get a cat →</a>
+      <a href="#" id="catTrigger" role="button" aria-haspopup="dialog" aria-controls="catPopup">get a cat →</a>
     </div>
   </section>
 
@@ -57,11 +60,11 @@
       </div>
       <div class="skills-group">
         <p class="skills-category">infrastructure</p>
-        <p class="skills-list">docker · gcp · aws · linux · github actions · mcp · kubernetes · terraform · airflow </p>
+        <p class="skills-list">docker · gcp · aws · linux · github actions · mcp · kubernetes · terraform </p>
       </div>
       <div class="skills-group">
         <p class="skills-category">backend</p>
-        <p class="skills-list"> node.js · express.js · Django · fastapi · flask · rest apis · rabbitmq · kafka</p>
+        <p class="skills-list"> node.js · express.js · django · fastapi · flask · rest apis · rabbitmq · kafka</p>
       </div>
       <div class="skills-group">
         <p class="skills-category">frontend</p>
@@ -113,7 +116,7 @@
           <span class="project-name">Group Captioning for Hearing Impaired Users</span>
           <span class="project-year">2026</span>
         </div>
-        <div class="project-stack"><span>typescript</span><span>webgpu</span><span>onnx runtime web</span><span>whisper</span><span>pytorch</span><span>huggingface</span></div>
+        <div class="project-stack"><span>typescript</span><span>webgpu</span><span>onnx runtime web</span><span>whisper</span><span>electra</span><span>pytorch</span><span>huggingface</span></div>
         <p class="project-desc">A live captioner that runs entirely in the browser. It transcribes group conversations with Whisper, labels who is speaking, and filters out filler words, with captions arriving in about 0.9 s. No audio leaves the device.</p>
       </li>
 
@@ -122,7 +125,7 @@
           <span class="project-name">Sous: Meal Planning AI</span>
           <span class="project-year">2026</span>
         </div>
-        <div class="project-stack"><span>fastapi</span><span>react</span><span>mysql</span><span>bert</span><span>llm</span><span>ner</span></div>
+        <div class="project-stack"><span>fastapi</span><span>react</span><span>mysql</span><span>bert</span><span>llm</span><span>ner</span><span>huggingface</span></div>
         <p class="project-desc">A meal planner you talk to in plain English, like "high-protein vegetarian dinners under 30 minutes". It finds matching recipes, suggests dietary substitutions, and turns the week's picks into one grocery list with combined quantities.</p>
       </li>
 
@@ -161,7 +164,7 @@
           <span class="project-year">2025</span>
           <a href="https://github.com/ananya-mh/AI-Strands-Solver" target="_blank" class="project-link github-link">github</a>
         </div>
-        <div class="project-stack"><span>python</span><span>sbert</span><span>trie</span><span>dfs</span><span>csp</span><span>pygame</span></div>
+        <div class="project-stack"><span>python</span><span>sbert</span><span>trie</span><span>dfs</span><span>csp</span><span>dancing links</span><span>pygame</span></div>
         <p class="project-desc">An AI solver for the NYT Strands puzzle — given a letter grid and a theme, it finds the exact set of words that covers every cell with no overlaps, using a combination of search, semantic ranking, and constraint solving.</p>
       </li>
 
@@ -210,7 +213,7 @@
           <span class="project-name">ImagePro</span>
           <span class="project-year">2024</span>
         </div>
-        <div class="project-stack"><span>java</span><span>swing</span><span>mvc</span><span>junit</span></div>
+        <div class="project-stack"><span>java</span><span>swing</span><span>mvc</span><span>command pattern</span><span>junit</span></div>
         <p class="project-desc">A user-friendly image processing toolkit that simplified complex workflows into an accessible desktop tool — supports 10+ operations including compression, RGB/HSV/grayscale conversions, and matrix-based filtering across GUI, CLI, and batch script modes.</p>
       </li>
 
@@ -705,14 +708,14 @@
   <footer>© 2025 ananya hegde</footer>
 
   <div class="popup-overlay" id="catPopup">
-    <div class="popup-box">
+    <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="catPopupTitle" aria-describedby="catPopupMsg">
       <div class="popup-titlebar">
-        <span>message</span>
-        <button class="popup-close" id="popupClose">✕</button>
+        <span id="catPopupTitle">message</span>
+        <button class="popup-close" id="popupClose" aria-label="close">✕</button>
       </div>
       <div class="popup-body">
-        <img src="cat.gif" alt="cat" class="popup-cat" />
-        you have received a cat.
+        <img src="cat.gif" alt="a small pixel-art cat" class="popup-cat" />
+        <span id="catPopupMsg">you have received a cat.</span>
         <button class="popup-btn" id="popupOk">ok</button>
       </div>
     </div>
