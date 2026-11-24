@@ -30,6 +30,7 @@
 
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --header-h: 76px;                    /* measured by js/main.js */
+  --cat-h: 96px;                       /* height of the peeking cat drawing */
 }
 
 html { -webkit-text-size-adjust: 100%; }
@@ -260,18 +261,18 @@ img { display: block; max-width: 100%; }
   box-shadow: var(--shadow-lg);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;   /* content centred vertically */
   gap: 24px;
 }
 .intro-top { display: flex; flex-direction: column; gap: 16px; }
 .card-intro h1 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 78px;
-  line-height: 0.92;
+  font-size: 88px;
+  line-height: 0.9;
   letter-spacing: -0.03em;
 }
-.pitch { font-family: var(--font-display); font-weight: 500; font-size: 23px; line-height: 1.2; }
+.intro-title { margin-top: 4px; font-size: 21px; font-weight: 600; line-height: 1.25; }
 
 .card-polaroid {
   --r: 2.5deg;
@@ -284,7 +285,6 @@ img { display: block; max-width: 100%; }
   box-shadow: var(--shadow-lg);
 }
 .card-polaroid img { width: 100%; height: 250px; object-fit: cover; }
-.card-polaroid figcaption { font-size: 16px; margin-top: 10px; }
 
 .board-col {
   position: relative;
@@ -296,16 +296,6 @@ img { display: block; max-width: 100%; }
   gap: 28px;
 }
 
-.card-flap {
-  position: relative;
-  transform: rotate(1deg);
-  background: var(--paper);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.hint { font-size: 13px; color: var(--muted); }
 
 .card-chips {
   --r: -1.5deg;
@@ -321,43 +311,6 @@ img { display: block; max-width: 100%; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
 .chips li { background: rgba(255, 255, 255, 0.6); padding: 4px 10px; border-radius: 4px; font-size: 15px; }
 
-/* split-flap board */
-.flap {
-  background: transparent;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  align-items: flex-start;
-  border-radius: 4px;
-  text-align: left;
-}
-.flap-fallback { font-family: var(--font-mono); font-size: 16px; letter-spacing: 0.2em; }
-.flap-row { display: flex; gap: 3px; }
-.flap-cell {
-  /* 13 tiles must fit the card on a 320px phone */
-  width: min(21px, calc((100vw - 108px) / 13));
-  aspect-ratio: 21 / 30;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 3px;
-  font-family: var(--font-mono);
-  font-size: min(16px, calc((100vw - 108px) / 17));
-  font-weight: 500;
-  color: var(--ink);
-  border: 1.5px solid var(--ink);
-  background: linear-gradient(#ffffff 49%, rgba(29, 29, 27, 0.25) 49%, rgba(29, 29, 27, 0.25) 51%, #f3f1ec 51%);
-}
-.flap-cell.is-blank { border-color: rgba(29, 29, 27, 0.22); background: #ffffff; }
-.flap-cell.is-flipping { animation: flap 0.18s ease-in-out; }
-@keyframes flap {
-  0%   { transform: rotateX(0deg); }
-  50%  { transform: rotateX(-90deg); }
-  100% { transform: rotateX(0deg); }
-}
 
 /* pinboard hardware (decorative). Each piece sits inside the card it holds, so it
    follows the card's rotation and hover lift and stays above the card's content. */
@@ -395,84 +348,139 @@ img { display: block; max-width: 100%; }
   filter: drop-shadow(1px 3px 3px rgba(29, 29, 27, 0.28));
 }
 
-/* the cat sticker is a real button (easter egg) */
-.doodle-cat {
-  position: absolute;
-  left: 8%;
-  top: 40px;
-  z-index: 4;
-  background: none;
-  border: 0;
-  padding: 0;
-  border-radius: 10px;
-  cursor: pointer;
-  filter: drop-shadow(0 3px 4px rgba(29, 29, 27, 0.18));
-  transform: rotate(-8deg);
-  transition: transform 0.18s var(--spring);
-}
-.doodle-cat svg { display: block; }
-.doodle-cat:hover { transform: rotate(-14deg) scale(1.06); }
-.doodle-cat:active { transform: rotate(-4deg) scale(0.94); }
 
-/* next steps: status card + area shortcuts */
-.next-steps {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: stretch;
-  gap: 32px;
-  padding-top: 72px;
-}
 
-.status-card {
+/* status + recent highlights (top-right card) */
+.card-status {
   position: relative;
-  width: 340px;
-  max-width: 100%;
+  transform: rotate(1deg);
+  background: var(--paper);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.status-title { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; }
+.status-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--strong); }
+.status-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.status-links .pill-sm { min-height: 44px; padding: 0 16px; font-size: 15px; }
+
+/* small mono section labels (Recent highlights, Featured builds, Experience) */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-3);
+}
+.highlights-title { font-size: 12px; padding-top: 14px; border-top: 1px solid rgba(29, 29, 27, 0.15); }
+.highlights { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.highlights li { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.highlight-head { font-size: 16px; font-weight: 600; }
+.highlight-sub { font-size: 15px; line-height: 1.4; color: var(--muted-2); }
+.highlight-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; }
+
+/* featured builds */
+.featured { padding-top: 80px; display: flex; flex-direction: column; gap: 18px; }
+.featured-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
+.featured-all { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; }
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 24px;
+}
+.feature-card {
+  position: relative;
   background: var(--white);
   border: 2px solid var(--ink);
-  padding: 22px 24px;
   box-shadow: var(--hard);
+  padding: 22px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-}
-.status-title { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 600; }
-.status-dot { flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--strong); }
-.status-sub { font-size: 16px; color: var(--muted-2); }
-.status-links { display: flex; flex-wrap: wrap; gap: 10px; }
-
-.jump-nav { display: flex; flex-direction: column; gap: 12px; }
-.jump-title {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.jump-list { display: flex; flex-wrap: wrap; gap: 16px; }
-.jump {
-  --r: -2deg;
-  width: 150px;
-  min-height: 112px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
   gap: 10px;
-  text-decoration: none;
-  color: var(--ink);
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
 }
-.jump:nth-child(even) { --r: 2deg; }
-.jump:hover { color: var(--ink); }
-.jump-label { font-size: 18px; font-weight: 600; line-height: 1.15; }
-.jump-count { font-size: 14px; }
-.jump-inference, .jump-inference:hover { background: var(--strong); color: var(--white); }
-.jump-systems { background: var(--c1); }
-.jump-agents { background: var(--c4); }
-.jump-ml { background: var(--c2); }
+.feature-kind, .feature-stack { font-family: var(--font-mono); font-size: 12px; color: var(--muted-3); }
+.feature-kind { letter-spacing: 0.04em; text-transform: uppercase; }
+.feature-card h3 { font-family: var(--font-display); font-weight: 600; font-size: 26px; line-height: 1.05; }
+.feature-desc { flex: 1 1 auto; font-size: 16px; line-height: 1.45; }
+
+/* experience */
+.experience { padding: 72px 28px 40px; display: flex; flex-direction: column; gap: 18px; }
+.jobs { list-style: none; display: flex; flex-direction: column; gap: 24px; }
+.job {
+  background: var(--white);
+  border: 2px solid var(--ink);
+  box-shadow: var(--hard);
+  padding: 24px 26px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 12px 36px;
+}
+.job-head { display: flex; flex-direction: column; gap: 4px; max-width: 300px; }
+.job-head h3 { font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 1.05; }
+.job-role { font-size: 17px; font-weight: 600; }
+.job-meta { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-3); }
+.job-role + .job-meta { margin-top: 6px; }
+.job-points { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5; }
+
+/* the cat (easter egg): a black drawing on white, blended onto the page with multiply.
+   js/cat.js tucks it in behind the cards; without JS it sits under the collage */
+.cat-peek {
+  display: block;
+  height: var(--cat-h);
+  margin: 28px auto 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  mix-blend-mode: multiply;
+}
+.cat-peek img { display: block; width: auto; height: 100%; object-fit: contain; }
+.js .cat-peek:not(.is-placed) { position: absolute; visibility: hidden; }  /* out of the flow until js/cat.js places it */
+
+/* the wrapper takes over its card's place in the collage (no z-index: it must not become its own layer) */
+.cat-wrap { position: relative; }
+.cat-wrap > .card { width: 100%; margin: 0; }
+.cat-on-edu { --cat-r: -2deg; width: 270px; margin-top: 150px; margin-right: -18px; }  /* copies .card-edu */
+/* .cat-on-polaroid copies the polaroid's width, margins and rotation (set by js/cat.js) */
+
+/* same box and rotation as the card; multiply sits on this outermost layer so the
+   drawing's white blends with the page and the cards behind it */
+.cat-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  transform: rotate(var(--cat-r));
+  transition: transform 0.18s var(--spring);
+}
+.cat-wrap > .card:hover + .cat-frame { transform: translateY(-4px) rotate(var(--cat-r)); }  /* lift with the card */
+.cat-frame .cat-peek {
+  position: absolute;
+  margin: 0;
+  pointer-events: auto;
+  mix-blend-mode: normal;
+  transition: transform 0.18s var(--spring);
+}
+.cat-frame .cat-peek:active { transform: scale(0.96); }
+
+/* beside the name card (1240px+): under the name card and the polaroid, so the name card hides
+   the drawing's cut left edge and the polaroid's top edge hides its cut bottom edge */
+.cat-side .cat-frame { z-index: 1; }
+.cat-side .cat-peek {
+  bottom: calc(100% - 8px);
+  rotate: calc(-1 * var(--cat-r));  /* stay upright, so the cut edge runs along the name card's edge */
+  transform-origin: 0 100%;
+}                                   /* left and bottom are fine-tuned by js/cat.js */
+.cat-side .cat-peek:hover { transform: translateX(4px); }
+.cat-side .tape-left { display: none; }  /* would lie across the cat's eyes; the cat takes that corner */
+
+/* narrower screens: peeking over the education card's top-left corner */
+.cat-peek-top .cat-peek { bottom: 100%; left: 0; }
+.cat-peek-top .cat-peek:hover { transform: translateY(-4px); }
 
 /* ── Work: retro folder tabs ── */
 
@@ -506,6 +514,7 @@ img { display: block; max-width: 100%; }
 .tab[aria-selected="true"] { min-height: 56px; z-index: 2; }
 /* clip-path hides a normal outline, so the focus ring is drawn inside the tab */
 .tab:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; }
+.tab-all, .panel-all { background: var(--c3); }
 .tab-inference, .panel-inference { background: var(--strong); color: var(--white); }
 .tab-systems, .panel-systems { background: var(--c1); }
 .tab-agents, .panel-agents { background: var(--c4); }
@@ -517,10 +526,6 @@ img { display: block; max-width: 100%; }
   border: 2px solid var(--ink);
   padding: 30px;
 }
-.js .tabpanel:not(.is-active) { display: none; }
-.tabpanel + .tabpanel { margin-top: 24px; }       /* only visible without JS */
-.js .tabpanel + .tabpanel { margin-top: 0; }
-.panel-intro { max-width: 640px; margin-bottom: 24px; font-size: 19px; line-height: 1.45; }
 
 .work-grid {
   display: grid;
@@ -562,7 +567,6 @@ img { display: block; max-width: 100%; }
 }
 .about-text { flex: 1 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
 .about .section-title { font-size: clamp(52px, 6.4vw, 88px); letter-spacing: -0.02em; }
-.about-lead { font-size: 24px; font-weight: 600; line-height: 1.35; }
 .about-body { font-size: 20px; line-height: 1.6; color: var(--muted-2); }
 .about-facts { margin-top: 8px; border-top: 1px solid var(--rule); }
 .about-facts > div {
@@ -640,7 +644,6 @@ img { display: block; max-width: 100%; }
   text-align: center;
 }
 .contact .section-title { font-size: clamp(40px, 5vw, 60px); }
-.contact p { font-size: 20px; color: var(--muted-2); max-width: 520px; }
 .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; font-size: 18px; font-weight: 500; }
 
 /* ── Guestbook ── */
@@ -957,9 +960,9 @@ img { display: block; max-width: 100%; }
 
 /* ── Responsive ── */
 
-/* below the full four-column collage, the cat sits in the flow under the area notes */
 @media (max-width: 1239px) {
-  .doodle-cat { position: static; align-self: center; }
+  .cat-on-edu { margin-top: 60px; }
+  .cat-on-edu.cat-peek-top { margin-top: calc(var(--cat-h) + 16px); }  /* room above for the cat */
   .card-edu { margin-top: 60px; }
   .card-polaroid { margin-top: 50px; margin-left: 16px; }  /* the overlap only works at full width */
 }
@@ -975,17 +978,17 @@ img { display: block; max-width: 100%; }
   .collage { flex-direction: column; align-items: center; gap: 28px; }
   .card-edu, .card-intro, .card-polaroid, .board-col { width: 100%; max-width: 400px; margin: 0; }
   .card-intro { order: -1; min-height: 0; padding: 26px 24px; }
-  .card-intro h1 { font-size: clamp(52px, 16vw, 78px); }
+  .card-intro h1 { font-size: clamp(52px, 18vw, 88px); }
+  .cat-on-edu { --cat-r: -1deg; width: 100%; max-width: 400px; margin: 0; }
+  .cat-on-edu.cat-peek-top { margin-top: calc(var(--cat-h) + 4px); }
   .card-edu { --r: -1deg; }
   .card-polaroid { --r: 1.5deg; max-width: min(280px, calc(100% - 44px)); }  /* room for the corner tape */
   .card-polaroid img { height: auto; aspect-ratio: 1; }
   .card-chips { margin-left: 0; }
 
-  .next-steps { padding-top: 48px; gap: 28px; }
-  .status-card { width: 100%; max-width: 400px; }
-  .jump-nav { width: 100%; max-width: 400px; }
-  .jump-list { gap: 14px; }
-  .jump { width: calc(50% - 7px); min-height: 100px; }
+  .featured { padding-top: 56px; }
+  .experience { padding: 56px 16px 32px; }
+  .job { padding: 20px 18px; }
 
   .work { padding: 24px 16px 56px; }
   .tablist { padding-left: 4px; }
@@ -995,7 +998,6 @@ img { display: block; max-width: 100%; }
 
   .about { padding: 56px 16px 64px; gap: 40px; }
   .about-text, .about-photos { flex-basis: 100%; }
-  .about-lead { font-size: 21px; }
   .about-body { font-size: 18px; }
   .about-facts > div { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
   .about-facts dd { font-size: 19px; }
@@ -1012,26 +1014,32 @@ img { display: block; max-width: 100%; }
   .pager-next { grid-column: auto; }
 }
 
-/* smallest phones: keep the sticky header on one line */
+/* phones: four nav items and the Résumé button don't fit on one line, and a two-row sticky
+   header takes too much of the screen, so the header drops its Résumé button here
+   (the status card and education card at the top of the page both link to it) */
+@media (max-width: 560px) {
+  .site-header .btn-ink { display: none; }
+  .pill-nav a { padding: 0 11px; }
+}
+
+/* smallest phones: keep the nav on one line */
 @media (max-width: 360px) {
   .site-header { padding: 8px 10px; }
-  .site-header-inner { gap: 6px; }
-  .pill-nav { font-size: 15px; }
-  .pill-nav { padding: 3px; }
-  .pill-nav a { padding: 0 7px; }
-  .btn-ink { padding: 0 10px; font-size: 15px; }
+  .pill-nav { padding: 3px; font-size: 14px; }
+  .pill-nav a { padding: 0 6px; }
 }
 
 /* ── Reduced motion: no lifts, flips, pops, turns or fades ── */
 
 @media (prefers-reduced-motion: reduce) {
-  .lift, .doodle-cat, .btn-strong, .btn-ink, .pill, .card-btn, .detail-links a, .pager-link,
+  .lift, .cat-frame, .cat-frame .cat-peek, .btn-strong, .btn-ink, .pill, .card-btn, .detail-links a, .pager-link,
   .back-link, .photo-top, .photo-flip, .tab { transition: none; }
   .lift:hover, .lift:active { transform: rotate(var(--r, 0deg)); }
-  .doodle-cat:hover, .doodle-cat:active { transform: rotate(-8deg); }
+  .cat-wrap > .card:hover + .cat-frame { transform: rotate(var(--cat-r)); }
+  .cat-frame .cat-peek:hover, .cat-frame .cat-peek:active { transform: none; }
   .btn-strong:active, .btn-ink:hover, .btn-ink:active, .pill:active, .back-link:active,
   .photo-flip:hover, .photo-flip:active { transform: none; }
   .card-btn:hover, .detail-links a:hover, .pager-link:hover,
   .card-btn:active, .detail-links a:active, .pager-link:active { transform: none; }
-  .flap-cell.is-flipping, .note, .popup-box, #home-view, .view, .photo-top.is-turning { animation: none; }
+  .note, .popup-box, #home-view, .view, .photo-top.is-turning { animation: none; }
 }

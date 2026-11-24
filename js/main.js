@@ -1,6 +1,6 @@
 // ── Routing ──
-// The homepage is one scrolling page: #top, #work, #about, #contact, #guestbook.
-// Each work tab has its own address (#work-inference, #work-systems, #work-agents, #work-ml).
+// The homepage is one scrolling page: #top, #experience, #work, #about, #contact, #guestbook.
+// Each project tab has its own address (#work-all, #work-inference, #work-systems, #work-agents, #work-ml).
 // "All projects" (#projects) and the project detail pages (#project-*) are separate views,
 // shown one at a time in place of the homepage. Opening a view adds a history entry, so the
 // browser's back button returns to where the visitor was.
@@ -11,9 +11,9 @@ const navLinks = Array.from(document.querySelectorAll('.pill-nav a[data-nav]'));
 const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-const HOME_SECTIONS = ['top', 'work', 'about', 'contact', 'guestbook'];
-const SPY_SECTIONS = ['work', 'about', 'contact'];          // sections with a nav item
-const AREAS = tabs.map(t => t.dataset.area);               // inference, systems, agents, ml
+const HOME_SECTIONS = ['top', 'experience', 'work', 'about', 'contact', 'guestbook'];
+const SPY_SECTIONS = ['experience', 'work', 'about', 'contact'];  // sections with a nav item
+const AREAS = tabs.map(t => t.dataset.area);               // all, inference, systems, agents, ml
 // old addresses that no longer exist
 const REDIRECTS = { home: 'top', skills: 'work', research: 'project-moe-inference' };
 const SITE_TITLE = 'Ananya Hegde';
@@ -54,7 +54,10 @@ function setNavCurrent(id, value) {
   });
 }
 
-// ── Work tabs ──
+// ── Project tabs: "All" plus four areas, filtering one grid ──
+
+const workPanel = document.getElementById('work-panel');
+const workCards = Array.from(workPanel.querySelectorAll('.work-card'));
 
 function selectTab(area, { focus = false, updateUrl = false } = {}) {
   const tab = tabs.find(t => t.dataset.area === area);
@@ -63,9 +66,15 @@ function selectTab(area, { focus = false, updateUrl = false } = {}) {
     const on = t === tab;
     t.setAttribute('aria-selected', String(on));
     t.tabIndex = on ? 0 : -1;
-    const panel = document.getElementById(t.getAttribute('aria-controls'));
-    panel.classList.toggle('is-active', on);
-    panel.hidden = !on;
+  });
+  // the panel takes the tab's colour; cards outside the area are hidden and the rest renumbered
+  AREAS.forEach(a => workPanel.classList.toggle('panel-' + a, a === area));
+  workPanel.setAttribute('aria-labelledby', tab.id);
+  let n = 0;
+  workCards.forEach(card => {
+    const show = area === 'all' || card.dataset.area === area;
+    card.hidden = !show;
+    if (show) card.querySelector('.work-card-num').textContent = 'No. ' + String(++n).padStart(2, '0');
   });
   if (focus) tab.focus();
   // shareable address, without adding history entries
@@ -121,7 +130,7 @@ projectOrder.forEach((entry, i) => {
   const crumbs = view.querySelector('[data-crumbs]');
   if (crumbs) {
     const ol = el('ol');
-    const work = el('li'); work.append(el('a', { href: '#work' }, 'Work'));
+    const work = el('li'); work.append(el('a', { href: '#work' }, 'Projects'));
     const area = el('li');
     if (entry.area === 'more') area.append(el('a', { href: '#projects' }, 'All projects'));
     else area.append(el('a', { href: '#work-' + entry.area }, AREA_LABELS[entry.area]));
@@ -247,7 +256,7 @@ document.addEventListener('click', e => {
   e.preventDefault();
 
   if (a.classList.contains('back-link')) { goBack(); return; }
-  if (href.startsWith('#project-') && a.closest('#work, #projects')) lastCard = a;
+  if (href.startsWith('#project-') && a.closest('#work, #projects, .featured')) lastCard = a;
   go(href);
 });
 

@@ -1,66 +1,8 @@
-// Homepage interactions: split-flap board, About photo stack and sticky notes.
+// Homepage interactions: About photo stack and sticky notes.
 // Uses announce() from js/main.js, which loads first.
 
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  // ── Split-flap board: each click flips to the next phrase ──
-  const flap = document.getElementById('flap');
-  if (flap) {
-    const PHRASES = [
-      ['MAKING MODELS', 'FAST & STURDY'],
-      ['LLM INFERENCE', 'AT GPU SCALE'],
-      ['AGENTS THAT', 'CITE SOURCES']
-    ];
-    const WIDTH = 13;
-    const pad = line => line.padEnd(WIDTH).slice(0, WIDTH);
-    const label = i => 'Board reads: ' + PHRASES[i].join(' ') + '. Click to flip.';
-
-    const setCell = (cell, ch) => {
-      cell.textContent = ch === ' ' ? '' : ch;
-      cell.classList.toggle('is-blank', ch === ' ');
-    };
-
-    // build 2 rows x 13 tiles, replacing the plain-text fallback
-    const cells = PHRASES[0].map(line => {
-      const row = document.createElement('span');
-      row.className = 'flap-row';
-      row.setAttribute('aria-hidden', 'true');
-      const rowCells = pad(line).split('').map(ch => {
-        const cell = document.createElement('span');
-        cell.className = 'flap-cell';
-        cell.dataset.ch = ch;
-        setCell(cell, ch);
-        cell.addEventListener('animationend', () => cell.classList.remove('is-flipping'));
-        row.appendChild(cell);
-        return cell;
-      });
-      return { row, rowCells };
-    });
-    flap.replaceChildren(...cells.map(c => c.row));
-
-    let current = 0;
-    flap.addEventListener('click', () => {
-      current = (current + 1) % PHRASES.length;
-      const lines = PHRASES[current].map(pad);
-      flap.setAttribute('aria-label', label(current));
-      announce('Board reads: ' + PHRASES[current].join(' '));
-
-      cells.forEach(({ rowCells }, r) => rowCells.forEach((cell, c) => {
-        const ch = lines[r][c];
-        if (cell.dataset.ch === ch) return;
-        cell.dataset.ch = ch;
-        if (reduceMotion.matches) { setCell(cell, ch); return; }
-        // ripple left to right; the whole board settles in under 300ms
-        setTimeout(() => {
-          cell.classList.remove('is-flipping');
-          void cell.offsetWidth;  // restart the animation
-          cell.classList.add('is-flipping');
-          setTimeout(() => setCell(cell, ch), 90);  // swap the letter while the tile is edge-on
-        }, c * 8 + r * 20);
-      }));
-    });
-  }
 
   // ── About photo stack: "Flip" cycles the three slots ──
   const photoTop = document.getElementById('photoTop');
