@@ -10,20 +10,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <!-- lets CSS hide inactive tab panels before the scripts run; without JS every panel stays visible -->
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <a class="skip-link" href="#main">skip to content</a>
 
-<header class="site-header">
-  <nav class="pill-nav" aria-label="Main">
-    <a href="#top" data-nav="top" aria-current="page">Home</a>
-    <a href="#work" data-nav="work">Work</a>
-    <a href="#about" data-nav="about">About</a>
-    <a href="#contact" data-nav="contact">Contact</a>
-    <span class="pill-divider" aria-hidden="true"></span>
+<header class="site-header" id="siteHeader">
+  <div class="site-header-inner">
+    <nav class="pill-nav" aria-label="Main">
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
     <!-- TODO(resume): add resume.pdf to the repo root. Every Résumé link points to /resume.pdf. -->
-    <a href="/resume.pdf" target="_blank" rel="noopener">Résumé ↗<span class="vh"> (PDF, opens in a new tab)</span></a>
-  </nav>
+    <a class="btn-ink" href="/resume.pdf" target="_blank" rel="noopener">Résumé ↗<span class="vh"> (PDF, opens in a new tab)</span></a>
+  </div>
 </header>
 
 <main id="main">
@@ -108,11 +110,26 @@
       </div>
     </div>
 
-    <div class="board-cta">
-      <a href="#work" class="cta lift">
-        <span class="cta-title">See my work ↘</span>
-        <span class="cta-sub">MoE research, RegAI &amp; more</span>
-      </a>
+
+    <!-- next steps: status + area shortcuts -->
+    <div class="next-steps">
+      <div class="status-card">
+        <p class="status-title"><span class="status-dot" aria-hidden="true"></span>Open to new-grad SWE + AI roles</p>
+        <p class="status-sub">Happy to talk about inference, infrastructure or agents.</p>
+        <div class="status-links">
+          <a class="pill pill-strong pill-sm" href="mailto:anu.mhegde@gmail.com">Email me</a>
+          <a class="pill pill-sm" href="/resume.pdf" target="_blank" rel="noopener">Résumé ↗<span class="vh"> (PDF, opens in a new tab)</span></a>
+        </div>
+      </div>
+      <nav class="jump-nav" aria-label="Jump to a project area">
+        <p class="jump-title">Jump to an area</p>
+        <div class="jump-list">
+          <a href="#work-inference" class="jump jump-inference lift" data-area="inference"><span class="jump-label">Inference</span><span class="jump-count">3 projects →</span></a>
+          <a href="#work-systems" class="jump jump-systems lift" data-area="systems"><span class="jump-label">Systems</span><span class="jump-count">2 projects →</span></a>
+          <a href="#work-agents" class="jump jump-agents lift" data-area="agents"><span class="jump-label">Agents + retrieval</span><span class="jump-count">2 projects →</span></a>
+          <a href="#work-ml" class="jump jump-ml lift" data-area="ml"><span class="jump-label">Applied ML</span><span class="jump-count">2 projects →</span></a>
+        </div>
+      </nav>
       <!-- the cat sticker is the easter egg: it opens the cat dialog -->
       <button type="button" class="doodle-cat" id="catTrigger" aria-haspopup="dialog" aria-controls="catPopup" aria-label="get a cat">
         <svg viewBox="0 0 64 64" width="78" height="78" aria-hidden="true">
@@ -122,157 +139,164 @@
           <path d="M29 45 Q32 48 35 45" fill="none" stroke="#1d1d1b" stroke-width="2" stroke-linecap="round"/>
         </svg>
       </button>
-      <button type="button" class="note-toggle" id="noteToggle" aria-expanded="false" aria-controls="noteForm">+ add a sticky note</button>
-      <form class="note-form" id="noteForm" hidden>
-        <label for="note-input">leave a note on the board</label>
-        <input id="note-input" type="text" maxlength="40" placeholder="say something nice" autocomplete="off">
-        <button type="submit" class="btn-strong">stick it</button>
-      </form>
-      <!-- notes live only in memory; they are cleared on reload -->
-      <ul class="notes" id="notes" aria-label="Sticky notes"></ul>
     </div>
   </section>
 
-  <!-- ── Work (step 3 replaces this list with the folder tabs) ── -->
+  <!-- ── Work ── -->
   <section id="work" class="home-section work">
     <h2 class="section-title">Selected work</h2>
-    <div class="work-filters">
-      <button class="filter-btn active" data-filter="all">all</button>
-      <button class="filter-btn" data-filter="gpu-research">gpu systems & ml research</button>
-      <button class="filter-btn" data-filter="ai-nlp">ai & nlp</button>
-      <button class="filter-btn" data-filter="infrastructure">infrastructure & reliability</button>
-      <button class="filter-btn" data-filter="mlops">mlops & data engineering</button>
-      <button class="filter-btn" data-filter="full-stack">full-stack applications</button>
+    <div class="tabs">
+      <div role="tablist" aria-label="Project areas" class="tablist">
+        <button type="button" role="tab" class="tab tab-inference" id="tab-inference" data-area="inference" aria-controls="panel-inference" aria-selected="true" tabindex="0">Inference</button>
+        <button type="button" role="tab" class="tab tab-systems" id="tab-systems" data-area="systems" aria-controls="panel-systems" aria-selected="false" tabindex="-1">Systems</button>
+        <button type="button" role="tab" class="tab tab-agents" id="tab-agents" data-area="agents" aria-controls="panel-agents" aria-selected="false" tabindex="-1">Agents + retrieval</button>
+        <button type="button" role="tab" class="tab tab-ml" id="tab-ml" data-area="ml" aria-controls="panel-ml" aria-selected="false" tabindex="-1">Applied ML</button>
+      </div>
+      <div role="tabpanel" class="tabpanel panel-inference is-active" id="panel-inference" aria-labelledby="tab-inference">
+        <p class="panel-intro">Making models cheaper and faster to run, from multi-GPU servers down to a browser tab.</p>
+        <div class="work-grid">
+            <article class="work-card">
+              <div class="work-card-meta"><span>No. 01</span><span>Paper · 2026</span></div>
+              <h3>MoE inference on GPUs</h3>
+              <p class="work-card-outcome">Benchmarked how to serve Mixture-of-Experts models on A100s, and found that traffic level matters far more than parallelism strategy.</p>
+              <p class="work-card-stack">PyTorch · vLLM · A100s</p>
+              <div class="work-card-links">
+                <a href="#project-moe-inference" class="card-btn card-btn-strong">Details<span class="vh">: MoE inference on GPUs</span> →</a>
+                <a href="https://github.com/ananya-mh/optimizing-moe-inference" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: MoE inference on GPUs</span> ↗</a>
+                <a href="https://ieeexplore.ieee.org/document/11540265" class="card-btn" target="_blank" rel="noopener">Paper<span class="vh">: MoE inference on GPUs</span> ↗</a>
+              </div>
+            </article>
+            <article class="work-card">
+              <div class="work-card-meta"><span>No. 02</span><span>2026</span></div>
+              <h3>Activation-aware quantization</h3>
+              <p class="work-card-outcome">Kept the experts the model actually uses at higher precision, cutting the accuracy lost to 4-bit compression by two-thirds.</p>
+              <p class="work-card-stack">PyTorch · Hugging Face</p>
+              <div class="work-card-links">
+                <a href="#project-moe-quantization" class="card-btn card-btn-strong">Details<span class="vh">: Activation-aware quantization</span> →</a>
+              </div>
+            </article>
+            <article class="work-card">
+              <div class="work-card-meta"><span>No. 03</span><span>2026</span></div>
+              <h3>Group captioning</h3>
+              <p class="work-card-outcome">Live captions for group conversations in under a second, with all audio kept on the device.</p>
+              <p class="work-card-stack">TypeScript · WebGPU · Whisper</p>
+              <div class="work-card-links">
+                <a href="#project-group-captioning" class="card-btn card-btn-strong">Details<span class="vh">: Group captioning</span> →</a>
+              </div>
+            </article>
+        </div>
+      </div>
+      <div role="tabpanel" class="tabpanel panel-systems" id="panel-systems" aria-labelledby="tab-systems">
+        <p class="panel-intro">Backends that stay correct under load and when servers crash.</p>
+        <div class="work-grid">
+            <article class="work-card">
+              <div class="work-card-meta"><span>No. 01</span><span>2026</span></div>
+              <h3>Fault-tolerant job processing</h3>
+              <p class="work-card-outcome">A multi-tenant batch LLM job system that loses nothing across crashes, where small customers finish 7× sooner when large ones flood the queue.</p>
+              <p class="work-card-stack">Go · PostgreSQL · Docker</p>
+              <div class="work-card-links">
+                <a href="https://github.com/ananya-mh/batch-inference" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: Fault-tolerant job processing</span> ↗</a>
+              </div>
+            </article>
+            <article class="work-card">
+              <div class="work-card-meta"><span>No. 02</span><span>2025</span></div>
+              <h3>FlowRide</h3>
+              <p class="work-card-outcome">A carpooling platform with live routing, payments and nearby-ride search that held 3,000 requests per second in load tests.</p>
+              <p class="work-card-stack">Next.js · RabbitMQ · AWS</p>
+              <div class="work-card-links">
+                <a href="#project-flowride" class="card-btn card-btn-strong">Details<span class="vh">: FlowRide</span> →</a>
+                <a href="https://github.com/ananya-mh/FlowRide" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: FlowRide</span> ↗</a>
+              </div>
+            </article>
+        </div>
+      </div>
+      <div role="tabpanel" class="tabpanel panel-agents" id="panel-agents" aria-labelledby="tab-agents">
+        <p class="panel-intro">Agents that find the right evidence and show where it came from.</p>
+        <div class="work-grid">
+            <article class="work-card">
+              <div class="work-card-meta"><span>No. 01</span><span>2026</span></div>
+              <h3>RegAI</h3>
+              <p class="work-card-outcome">Upload company policies, pick a regulation, and get a gap analysis where every finding links back to the clause it came from.</p>
+              <p class="work-card-stack">LangGraph · MCP · GCP</p>
+              <div class="work-card-links">
+                <a href="#project-regai" class="card-btn card-btn-strong">Details<span class="vh">: RegAI</span> →</a>
+                <a href="https://github.com/ananya-mh/RegAI" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: RegAI</span> ↗</a>
+              </div>
+            </article>
+            <article class="work-card">
+              <div class="work-card-meta"><span>No. 02</span><span>2026</span></div>
+              <h3>Longtail</h3>
+              <p class="work-card-outcome">A video agent that finds rare safety cases across 2,352 clips and exports them as training data.</p>
+              <p class="work-card-stack">FastAPI · Kubernetes · YOLO11</p>
+              <div class="work-card-links">
+                <a href="https://github.com/ananya-mh/Longtail" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: Longtail</span> ↗</a>
+              </div>
+            </article>
+        </div>
+      </div>
+      <div role="tabpanel" class="tabpanel panel-ml" id="panel-ml" aria-labelledby="tab-ml">
+        <p class="panel-intro">Smaller models doing specific jobs well.</p>
+        <div class="work-grid">
+            <article class="work-card">
+              <div class="work-card-meta"><span>No. 01</span><span>2026</span></div>
+              <h3>Sous</h3>
+              <p class="work-card-outcome">A meal planner that turns one sentence into a week of recipes and a combined grocery list.</p>
+              <p class="work-card-stack">FastAPI · React · BERT</p>
+              <div class="work-card-links">
+                <a href="#project-sous" class="card-btn card-btn-strong">Details<span class="vh">: Sous</span> →</a>
+              </div>
+            </article>
+            <article class="work-card">
+              <div class="work-card-meta"><span>No. 02</span><span>2025</span></div>
+              <h3>NYT Strands solver</h3>
+              <p class="work-card-outcome">Solves the daily puzzle by finding every word, ranking them against the theme, and covering the grid exactly once.</p>
+              <p class="work-card-stack">Python · SBERT · constraint solving</p>
+              <div class="work-card-links">
+                <a href="#project-nyt" class="card-btn card-btn-strong">Details<span class="vh">: NYT Strands solver</span> →</a>
+                <a href="https://github.com/ananya-mh/AI-Strands-Solver" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: NYT Strands solver</span> ↗</a>
+              </div>
+            </article>
+        </div>
+      </div>
+    </div>
+    <p class="all-projects-link"><a href="#projects">All projects (14) →</a></p>
+  </section>
+
+  <!-- ── About ── -->
+  <section id="about" class="home-section about">
+    <div class="about-text">
+      <h2 class="section-title">About</h2>
+      <p class="about-lead">Big models are expensive to run. I work on making them cheaper, faster and harder to break.</p>
+      <p class="about-body">I just finished my M.S. in Computer Science at Northeastern. My work sits underneath machine learning: serving models across GPUs, keeping batch jobs correct through crashes, and building retrieval systems that cite their sources.</p>
+      <dl class="about-facts">
+        <div><dt>my focus</dt><dd>LLM inference and the systems around it.</dd></div>
+        <div><dt>published</dt><dd>IEEE SIEDS 2026, on serving Mixture-of-Experts models.</dd></div>
+        <div><dt>right now</dt><dd>Looking for new-grad SWE and AI engineering roles.</dd></div>
+      </dl>
     </div>
 
-    <ul class="project-list">
-
-      <li class="project-item" data-card data-category="gpu-research" data-project="project-moe-inference">
-        <div class="project-header">
-          <span class="project-name">MoE LLM Inference on Multi-GPU Systems</span>
-          <span class="project-year">2026</span>
-          <a href="https://github.com/ananya-mh/optimizing-moe-inference" target="_blank" class="project-link github-link">github</a>
-        </div>
-        <div class="project-stack"><span>python</span><span>pytorch</span><span>vllm</span><span>nvidia a100</span><span>tensor parallelism</span><span>expert parallelism</span></div>
-        <p class="project-desc">A controlled comparison of tensor parallelism, expert parallelism, and hybrid placement strategies for MoE inference on NVIDIA A100 GPUs — finding that request concurrency explains more throughput variance than strategy choice</p>
-      </li>
-
-      <li class="project-item" data-card data-category="gpu-research" data-project="project-moe-quantization">
-        <div class="project-header">
-          <span class="project-name">Activation-Aware MoE Quantization</span>
-          <span class="project-year">2026</span>
-        </div>
-        <div class="project-stack"><span>python</span><span>pytorch</span><span>transformers</span><span>huggingface</span><span>quantization</span></div>
-        <p class="project-desc">Profiles expert activation frequencies in OLMoE-1B-7B and tests whether allocating quantization precision based on usage patterns — hot experts at INT8, cold experts at INT4 — preserves more quality than uniform quantization. All quantization implemented from scratch in PyTorch.</p>
-      </li>
-
-      <li class="project-item" data-card data-category="ai-nlp" data-project="project-group-captioning">
-        <div class="project-header">
-          <span class="project-name">Group Captioning for Hearing Impaired Users</span>
-          <span class="project-year">2026</span>
-        </div>
-        <div class="project-stack"><span>typescript</span><span>webgpu</span><span>onnx runtime web</span><span>whisper</span><span>electra</span><span>pytorch</span><span>huggingface</span></div>
-        <p class="project-desc">A live captioner that runs entirely in the browser. It transcribes group conversations with Whisper, labels who is speaking, and filters out filler words, with captions arriving in about 0.9 s. No audio leaves the device.</p>
-      </li>
-
-      <li class="project-item" data-card data-category="ai-nlp" data-project="project-sous">
-        <div class="project-header">
-          <span class="project-name">Sous: Meal Planning AI</span>
-          <span class="project-year">2026</span>
-        </div>
-        <div class="project-stack"><span>fastapi</span><span>react</span><span>mysql</span><span>bert</span><span>llm</span><span>ner</span><span>huggingface</span></div>
-        <p class="project-desc">A meal planner you talk to in plain English, like "high-protein vegetarian dinners under 30 minutes". It finds matching recipes, suggests dietary substitutions, and turns the week's picks into one grocery list with combined quantities.</p>
-      </li>
-
-      <li class="project-item" data-card data-category="ai-nlp" data-project="project-regai">
-        <div class="project-header">
-          <span class="project-name">RegAI</span>
-          <span class="project-year">2026</span>
-          <a href="https://github.com/ananya-mh/RegAI" target="_blank" class="project-link github-link">github</a>
-        </div>
-        <div class="project-stack"><span>fastapi</span><span>next.js</span><span>langgraph</span><span>mcp</span><span>faiss</span><span>chroma</span><span>postgresql</span><span>docker</span><span>gcp cloud run</span><span>github actions</span></div>
-        <p class="project-desc">An AI compliance platform where you upload your company's policy documents, pick a regulatory framework — GDPR, SOC 2, HIPAA — and get back a detailed gap analysis report with citations showing exactly where your policies fall short</p>
-      </li>
-
-      <li class="project-item" data-card data-category="ai-nlp" data-project="project-clinical-nlp">
-        <div class="project-header">
-          <span class="project-name">Clinical Text Summarization & Entity Analysis</span>
-          <span class="project-year">2026</span>
-        </div>
-        <div class="project-stack"><span>python</span><span>nlp</span><span>transformers</span><span>ner</span></div>
-        <p class="project-desc">Summarization and named entity recognition on clinical text — extracting structured medical information from unstructured clinical notes</p>
-      </li>
-
-      <li class="project-item" data-card data-category="ai-nlp" data-project="project-support-agent">
-        <div class="project-header">
-          <span class="project-name">AI Support Agent</span>
-          <span class="project-year">2026</span>
-          <a href="https://github.com/ananya-mh/developer-support-tool" target="_blank" class="project-link github-link">github</a>
-        </div>
-        <div class="project-stack"><span>node.js</span><span>react</span><span>mongodb</span><span>gemini api</span><span>pinecone</span><span>mcp</span><span>docker</span><span>gcp</span></div>
-        <p class="project-desc">A developer support tool that answers technical questions by searching through 1,070+ chunks of Firebase documentation — so instead of manually digging through docs, you get a cited answer instantly</p>
-      </li>
-
-      <li class="project-item" data-card data-category="ai-nlp" data-project="project-nyt">
-        <div class="project-header">
-          <span class="project-name">NYT Strands Solver</span>
-          <span class="project-year">2025</span>
-          <a href="https://github.com/ananya-mh/AI-Strands-Solver" target="_blank" class="project-link github-link">github</a>
-        </div>
-        <div class="project-stack"><span>python</span><span>sbert</span><span>trie</span><span>dfs</span><span>csp</span><span>dancing links</span><span>pygame</span></div>
-        <p class="project-desc">An AI solver for the NYT Strands puzzle — given a letter grid and a theme, it finds the exact set of words that covers every cell with no overlaps, using a combination of search, semantic ranking, and constraint solving.</p>
-      </li>
-
-      <li class="project-item" data-card data-category="infrastructure" data-project="project-inference-reliability">
-        <div class="project-header">
-          <span class="project-name">AI Inference Reliability Platform</span>
-          <span class="project-year">2026</span>
-          <a href="https://github.com/ananya-mh/Inference-Reliability-Platform" target="_blank" class="project-link github-link">github</a>
-        </div>
-        <div class="project-stack"><span>python</span><span>java</span><span>typescript</span><span>kubernetes</span><span>kafka</span><span>redis</span><span>postgresql</span><span>docker</span></div>
-        <p class="project-desc">A distributed observability platform that monitors inference service health, streams metrics through Kafka, and detects cascading failures across containerized microservices — with LLM-powered root-cause analysis across a service dependency graph</p>
-      </li>
-
-      <li class="project-item" data-card data-category="infrastructure" data-project="project-ehr">
-        <div class="project-header">
-          <span class="project-name">EHR Sync Platform</span>
-          <span class="project-year">2025</span>
-          <a href="https://github.com/ananya-mh/EHR-Sync-Pipeline" target="_blank" class="project-link github-link">github</a>
-        </div>
-        <div class="project-stack"><span>kafka</span><span>postgresql</span><span>airflow</span><span>docker</span></div>
-        <p class="project-desc">Keeps patient health records consistent across multiple hospital systems in real time — so a doctor pulling up a chart always sees the latest information, regardless of which system updated it.</p>
-      </li>
-
-      <li class="project-item" data-card data-category="mlops" data-project="project-rebalance">
-        <div class="project-header">
-          <span class="project-name">Rebalance AI</span>
-          <span class="project-year">2025</span>
-          <a href="https://github.com/ananya-mh/Rebalance-AI" target="_blank" class="project-link github-link">github</a>
-        </div>
-        <div class="project-stack"><span>python</span><span>airflow</span><span>mlflow</span><span>dvc</span><span>docker</span><span>gcp</span><span>github actions</span></div>
-        <p class="project-desc">Predicts where Bluebikes demand will spike across Boston so stations can be restocked before they run out. Runs automatically every month on fresh data without manual intervention.</p>
-      </li>
-
-      <li class="project-item" data-card data-category="full-stack" data-project="project-flowride">
-        <div class="project-header">
-          <span class="project-name">FlowRide</span>
-          <span class="project-year">2025</span>
-          <a href="https://github.com/ananya-mh/FlowRide" target="_blank" class="project-link github-link">github</a>
-        </div>
-        <div class="project-stack"><span>next.js</span><span>react</span><span>redux</span><span>express.js</span><span>rabbitmq</span><span>mongodb</span><span>docker</span><span>aws ecs</span></div>
-        <p class="project-desc">A ride-sharing app where users can post, find, and book rides with real-time map visualization and in-app payments. Think Craigslist rideshare, but with live routing and instant booking confirmation.</p>
-      </li>
-
-      <li class="project-item" data-card data-category="full-stack" data-project="project-image-processor">
-        <div class="project-header">
-          <span class="project-name">ImagePro</span>
-          <span class="project-year">2024</span>
-        </div>
-        <div class="project-stack"><span>java</span><span>swing</span><span>mvc</span><span>command pattern</span><span>junit</span></div>
-        <p class="project-desc">A user-friendly image processing toolkit that simplified complex workflows into an accessible desktop tool — supports 10+ operations including compression, RGB/HSV/grayscale conversions, and matrix-based filtering across GUI, CLI, and batch script modes.</p>
-      </li>
-
-    </ul>
+    <div class="about-photos">
+      <div class="photo-stack">
+        <div class="photo-under photo-under-1" aria-hidden="true"></div>
+        <div class="photo-under photo-under-2" aria-hidden="true"></div>
+        <figure class="photo-top" id="photoTop">
+          <div class="photo-frame">
+            <!-- slot 1: real portrait. Slots 2 and 3 are placeholders. TODO(photos): add photos to replace them -->
+            <div class="photo-slot" data-caption="Boston">
+              <picture>
+                <source srcset="portrait.webp" type="image/webp">
+                <img src="portrait.jpg" alt="Ananya Hegde in Boston" width="600" height="600" loading="lazy">
+              </picture>
+            </div>
+            <div class="photo-slot photo-placeholder" data-caption="IEEE SIEDS 2026" role="img" aria-label="Placeholder for a photo from the conference" hidden>[ photo from the conference ]</div>
+            <div class="photo-slot photo-placeholder" data-caption="the cat, obviously" role="img" aria-label="Placeholder for a photo of the cat" hidden>[ photo of the cat ]</div>
+            <button type="button" class="photo-flip" id="photoFlip" aria-label="Show the next photo" aria-controls="photoTop">Flip</button>
+          </div>
+          <figcaption id="photoCaption">Boston</figcaption>
+        </figure>
+      </div>
+      <p class="photo-count" id="photoCount" aria-live="polite">1 / 3 · click to flip →</p>
+    </div>
   </section>
 
   <!-- ── Contact ── -->
@@ -286,50 +310,198 @@
     </div>
   </section>
 
+  <!-- ── Guestbook: notes live only in memory and are cleared on reload ── -->
+  <section id="guestbook" class="guestbook" aria-labelledby="guestbookTitle">
+    <div class="guestbook-inner">
+      <h2 class="section-title" id="guestbookTitle">Leave a note on the board</h2>
+      <p class="guestbook-sub">Say hi before you go. Notes stay on this page until you reload it.</p>
+      <button type="button" class="pill pill-white note-toggle" id="noteToggle" aria-expanded="false" aria-controls="noteForm">+ add a sticky note</button>
+      <form class="note-form" id="noteForm" hidden>
+        <label for="note-input">your note</label>
+        <input id="note-input" type="text" maxlength="40" placeholder="say something nice" autocomplete="off">
+        <button type="submit" class="btn-strong">stick it</button>
+      </form>
+      <ul class="notes" id="notes" aria-label="Sticky notes"></ul>
+    </div>
+  </section>
+
 </div><!-- /home-view -->
 
-<!-- ── Separate views: project detail pages (restyled in step 3) ── -->
+<!-- ── Separate views: all projects + project detail pages ── -->
 <div class="views">
-  <section class="view" hidden id="project-inference-reliability">
-    <p class="section-label"><a href="#work" class="back-link">← back to work</a></p>
-    <h2 class="detail-title">AI Inference Reliability Platform</h2>
+  <section class="view" hidden id="projects">
+    <a href="#work" class="back-link">← Back</a>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#work">Work</a></li><li aria-current="page">All projects</li></ol></nav>
+    <h2 class="detail-title">All projects</h2>
+    <p class="detail-intro">Every project on this site, in the same order as the work tabs.</p>
+    <ol class="all-list">
+      <li class="all-item" data-area="inference">
+        <p class="all-meta"><span>Inference</span><span>2026</span></p>
+        <h3><a href="#project-moe-inference">MoE LLM Inference on Multi-GPU Systems</a></h3>
+        <p class="all-desc">A controlled comparison of tensor parallelism, expert parallelism, and hybrid placement strategies for MoE inference on NVIDIA A100 GPUs — finding that request concurrency explains more throughput variance than strategy choice</p>
+      </li>
+      <li class="all-item" data-area="inference">
+        <p class="all-meta"><span>Inference</span><span>2026</span></p>
+        <h3><a href="#project-moe-quantization">Activation-Aware MoE Quantization</a></h3>
+        <p class="all-desc">Profiles expert activation frequencies in OLMoE-1B-7B and tests whether allocating quantization precision based on usage patterns — hot experts at INT8, cold experts at INT4 — preserves more quality than uniform quantization. All quantization implemented from scratch in PyTorch.</p>
+      </li>
+      <li class="all-item" data-area="inference">
+        <p class="all-meta"><span>Inference</span><span>2026</span></p>
+        <h3><a href="#project-group-captioning">Group Captioning for Hearing Impaired Users</a></h3>
+        <p class="all-desc">A live captioner that runs entirely in the browser. It transcribes group conversations with Whisper, labels who is speaking, and filters out filler words, with captions arriving in about 0.9 s. No audio leaves the device.</p>
+      </li>
+      <li class="all-item" data-area="systems">
+        <p class="all-meta"><span>Systems</span><span>2026</span></p>
+        <h3>Fault-tolerant job processing</h3>
+        <p class="all-desc">A multi-tenant batch LLM job system that loses nothing across crashes, where small customers finish 7× sooner when large ones flood the queue.</p>
+        <a href="https://github.com/ananya-mh/batch-inference" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: Fault-tolerant job processing</span> ↗</a>
+      </li>
+      <li class="all-item" data-area="systems">
+        <p class="all-meta"><span>Systems</span><span>2025</span></p>
+        <h3><a href="#project-flowride">FlowRide</a></h3>
+        <p class="all-desc">A ride-sharing app where users can post, find, and book rides with real-time map visualization and in-app payments. Think Craigslist rideshare, but with live routing and instant booking confirmation.</p>
+      </li>
+      <li class="all-item" data-area="agents">
+        <p class="all-meta"><span>Agents + retrieval</span><span>2026</span></p>
+        <h3><a href="#project-regai">RegAI</a></h3>
+        <p class="all-desc">An AI compliance platform where you upload your company's policy documents, pick a regulatory framework — GDPR, SOC 2, HIPAA — and get back a detailed gap analysis report with citations showing exactly where your policies fall short</p>
+      </li>
+      <li class="all-item" data-area="agents">
+        <p class="all-meta"><span>Agents + retrieval</span><span>2026</span></p>
+        <h3>Longtail</h3>
+        <p class="all-desc">A video agent that finds rare safety cases across 2,352 clips and exports them as training data.</p>
+        <a href="https://github.com/ananya-mh/Longtail" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: Longtail</span> ↗</a>
+      </li>
+      <li class="all-item" data-area="ml">
+        <p class="all-meta"><span>Applied ML</span><span>2026</span></p>
+        <h3><a href="#project-sous">Sous: Meal Planning AI</a></h3>
+        <p class="all-desc">A meal planner you talk to in plain English, like "high-protein vegetarian dinners under 30 minutes". It finds matching recipes, suggests dietary substitutions, and turns the week's picks into one grocery list with combined quantities.</p>
+      </li>
+      <li class="all-item" data-area="ml">
+        <p class="all-meta"><span>Applied ML</span><span>2025</span></p>
+        <h3><a href="#project-nyt">NYT Strands Solver</a></h3>
+        <p class="all-desc">An AI solver for the NYT Strands puzzle — given a letter grid and a theme, it finds the exact set of words that covers every cell with no overlaps, using a combination of search, semantic ranking, and constraint solving.</p>
+      </li>
+      <li class="all-item" data-area="more">
+        <p class="all-meta"><span>More</span><span>2026</span></p>
+        <h3><a href="#project-inference-reliability">AI Inference Reliability Platform</a></h3>
+        <p class="all-desc">A distributed observability platform that monitors inference service health, streams metrics through Kafka, and detects cascading failures across containerized microservices — with LLM-powered root-cause analysis across a service dependency graph</p>
+      </li>
+      <li class="all-item" data-area="more">
+        <p class="all-meta"><span>More</span><span>2026</span></p>
+        <h3><a href="#project-support-agent">AI Support Agent</a></h3>
+        <p class="all-desc">A developer support tool that answers technical questions by searching through 1,070+ chunks of Firebase documentation — so instead of manually digging through docs, you get a cited answer instantly</p>
+      </li>
+      <li class="all-item" data-area="more">
+        <p class="all-meta"><span>More</span><span>2025</span></p>
+        <h3><a href="#project-ehr">EHR Sync Platform</a></h3>
+        <p class="all-desc">Keeps patient health records consistent across multiple hospital systems in real time — so a doctor pulling up a chart always sees the latest information, regardless of which system updated it.</p>
+      </li>
+      <li class="all-item" data-area="more">
+        <p class="all-meta"><span>More</span><span>2025</span></p>
+        <h3><a href="#project-rebalance">Rebalance AI</a></h3>
+        <p class="all-desc">Predicts where Bluebikes demand will spike across Boston so stations can be restocked before they run out. Runs automatically every month on fresh data without manual intervention.</p>
+      </li>
+      <li class="all-item" data-area="more">
+        <p class="all-meta"><span>More</span><span>2024</span></p>
+        <h3><a href="#project-image-processor">ImagePro</a></h3>
+        <p class="all-desc">A user-friendly image processing toolkit that simplified complex workflows into an accessible desktop tool — supports 10+ operations including compression, RGB/HSV/grayscale conversions, and matrix-based filtering across GUI, CLI, and batch script modes.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="view" hidden id="project-moe-inference">
+    <a href="#work" class="back-link">← Back</a>
+    <nav class="crumbs" aria-label="Breadcrumb" data-crumbs></nav>
+    <h2 class="detail-title">MoE LLM Inference on Multi-GPU Systems</h2>
     <p class="detail-year">2026</p>
-    <div class="detail-links"><a href="https://github.com/ananya-mh/Inference-Reliability-Platform" target="_blank">github</a></div>
-    <p class="case-study-summary">A distributed observability platform for monitoring inference service health and detecting cascading failures in real time.</p>
+    <div class="detail-links"><a href="https://github.com/ananya-mh/optimizing-moe-inference" target="_blank" rel="noopener">Code ↗</a></div>
+    <div class="paper-card">
+      <p class="paper-kicker">Paper · IEEE SIEDS 2026</p>
+      <p class="paper-title">Parallelism Strategies and Concurrency Effects for Mixture-of-Experts Inference on GPU Systems</p>
+      <p class="paper-authors"><strong>Ananya Hegde</strong>, Akshata Kumble, Ravi Gupta</p>
+      <p class="paper-abstract">A controlled comparison of tensor parallelism, expert parallelism, and hybrid placement strategies for MoE inference on NVIDIA A100 GPUs — finding that request concurrency explains more throughput variance than strategy choice, and that EP matches or exceeds TP for models with 60+ experts.</p>
+      <div class="detail-links">
+        <a href="https://drive.google.com/file/d/1XpFSX8_OFuhgncVd9iJZpYI8DJCIiSdc/view?usp=sharing" target="_blank" rel="noopener">PDF ↗</a>
+        <a href="https://ieeexplore.ieee.org/document/11540265" target="_blank" rel="noopener">IEEE ↗</a>
+      </div>
+    </div>
+    <p class="case-study-summary">A controlled comparison of parallelism strategies for serving Mixture-of-Experts models across GPUs — published at SIEDS 2026.</p>
 
     <div class="case-study-section">
       <p class="case-study-heading">the problem</p>
       <ul class="case-study-bullets">
-        <li>Inference services fail silently or cascade across dependent microservices, and traditional monitoring tools don't capture the dependency chain</li>
-        <li>Incident triage is slow because metrics are scattered across services with no unified view of what went wrong and why</li>
+        <li>MoE models need multi-GPU serving, but it's unclear whether tensor parallelism, expert parallelism, or a hybrid approach is the right default</li>
+        <li>Emerging diffusion-based MoE architectures introduce routing overhead at every denoising step, with unknown throughput implications</li>
       </ul>
     </div>
 
     <div class="case-study-section">
       <p class="case-study-heading">how it works</p>
       <ul class="case-study-bullets">
-        <li>Kubernetes-deployed services with per-service autoscaling, separated liveness/readiness probes, and chaos-injectable endpoints for reliability testing under variable traffic</li>
-        <li>Kafka streams service metrics in real time from every containerized microservice</li>
-        <li>Redis caches live service status for instant health checks; PostgreSQL stores historical incidents for trend analysis</li>
-        <li>Service dependency graph correlates failures across upstream and downstream services</li>
-        <li>LLM-powered root-cause analysis ingests correlated failure data and generates actionable incident summaries</li>
+        <li>Benchmarked Tensor Parallelism (TP), Expert Parallelism (EP), and Hybrid (TP+EP) strategies on NVIDIA A100 GPUs across multiple MoE architectures</li>
+        <li>Varied request concurrency levels and measured throughput, latency, and resource utilization for each strategy</li>
+        <li>Statistical analysis (ANOVA) to decompose what actually drives throughput variance — strategy choice vs. system-level factors</li>
+        <li>Tested diffusion-based MoE architectures to quantify routing overhead at scale</li>
       </ul>
     </div>
 
     <div class="case-study-section">
       <p class="case-study-heading">results</p>
       <ul class="case-study-bullets">
-        <li>Reduced incident triage time by surfacing correlated failures and root causes automatically</li>
-        <li>Chaos-injectable endpoints enabled proactive reliability testing before failures hit production traffic</li>
-        <li>Dependency graph correlation caught cascading failures that per-service monitoring missed entirely</li>
+        <li>TP is a strong default, but EP matches or exceeds TP for models with 60+ small experts</li>
+        <li>Naive Hybrid strategy severely underperforms both TP and EP in all tested configurations</li>
+        <li>Request concurrency explains 51.7% of throughput variance vs. just 6.6% for strategy choice — tune concurrency before picking a strategy</li>
+        <li>Diffusion-based MoE architectures suffer a 9.8x throughput penalty vs. dense models due to per-step routing overhead</li>
       </ul>
     </div>
 
-    <p class="detail-stack">python · java · typescript · kubernetes · kafka · redis · postgresql · docker</p>
+    <ul class="detail-stack" aria-label="Tech stack"><li>python</li><li>pytorch</li><li>vllm</li><li>nvidia a100</li><li>tensor parallelism</li><li>expert parallelism</li></ul>
+    <nav class="pager" aria-label="More projects" data-pager></nav>
+  </section>
+
+  <section class="view" hidden id="project-moe-quantization">
+    <a href="#work" class="back-link">← Back</a>
+    <nav class="crumbs" aria-label="Breadcrumb" data-crumbs></nav>
+    <h2 class="detail-title">Activation-Aware MoE Quantization</h2>
+    <p class="detail-year">2026</p>
+    <p class="case-study-summary">Profiling expert activation frequencies in OLMoE-1B-7B to test whether allocating quantization precision based on usage patterns preserves more quality than uniform quantization — all implemented from scratch in PyTorch.</p>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">the problem</p>
+      <ul class="case-study-bullets">
+        <li>MoE models have massive parameter counts but only activate a fraction of experts per token — uniform quantization treats all experts the same regardless of how often they're used</li>
+        <li>Aggressive INT4 compression saves memory but costs noticeable quality; INT8 is near-lossless but gives up half the compression</li>
+      </ul>
+    </div>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">how it works</p>
+      <ul class="case-study-bullets">
+        <li>Profiled expert activation frequencies across the model — a small subset of "hot" experts handles most tokens while many remain cold</li>
+        <li>Activation-aware strategy: hot experts quantized to INT8 (near-lossless), cold experts to INT4 (maximum compression)</li>
+        <li>All quantization implemented from scratch using PyTorch — no external quantization libraries</li>
+        <li>Benchmarked FP16 baseline, uniform INT8, uniform INT4, and activation-aware variants on perplexity and memory</li>
+      </ul>
+    </div>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">results</p>
+      <ul class="case-study-bullets">
+        <li>INT8 is effectively lossless — perplexity unchanged while halving expert memory (49.9% savings)</li>
+        <li>Uniform INT4 compresses 4x but costs 0.53 perplexity points</li>
+        <li>Activation-aware approach cuts INT4 degradation by two-thirds (0.18 points) with 57.6% memory savings</li>
+        <li>Expert activation frequencies are highly non-uniform, which is exactly why differential precision allocation works</li>
+      </ul>
+    </div>
+
+    <ul class="detail-stack" aria-label="Tech stack"><li>python</li><li>pytorch</li><li>transformers</li><li>huggingface</li><li>quantization</li></ul>
+    <nav class="pager" aria-label="More projects" data-pager></nav>
   </section>
 
   <section class="view" hidden id="project-group-captioning">
-    <p class="section-label"><a href="#work" class="back-link">← back to work</a></p>
+    <a href="#work" class="back-link">← Back</a>
+    <nav class="crumbs" aria-label="Breadcrumb" data-crumbs></nav>
     <h2 class="detail-title">Group Captioning for Hearing Impaired Users</h2>
     <p class="detail-year">2026</p>
     <p class="case-study-summary">An on-device live captioner for group conversations. It shows what was said, who said it, and cleans out the filler, all inside the browser.</p>
@@ -363,11 +535,92 @@
       </ul>
     </div>
 
-    <p class="detail-stack">typescript · webgpu · onnx runtime web · whisper · electra · pytorch · huggingface</p>
+    <ul class="detail-stack" aria-label="Tech stack"><li>typescript</li><li>webgpu</li><li>onnx runtime web</li><li>whisper</li><li>electra</li><li>pytorch</li><li>huggingface</li></ul>
+    <nav class="pager" aria-label="More projects" data-pager></nav>
+  </section>
+
+  <section class="view" hidden id="project-flowride">
+    <a href="#work" class="back-link">← Back</a>
+    <nav class="crumbs" aria-label="Breadcrumb" data-crumbs></nav>
+    <h2 class="detail-title">FlowRide</h2>
+    <p class="detail-year">2025</p>
+    <div class="detail-links"><a href="https://github.com/ananya-mh/FlowRide" target="_blank" rel="noopener">Code ↗</a></div>
+    <p class="case-study-summary">A ride-sharing platform with real-time map routing and async booking.</p>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">the problem</p>
+      <ul class="case-study-bullets">
+        <li>Informal ride-sharing relies on manual coordination — forums, DMs, no guarantees</li>
+        <li>No way to see routes on a map, book instantly, or handle payments in one place</li>
+      </ul>
+    </div>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">how it works</p>
+      <ul class="case-study-bullets">
+        <li>Post rides, search by route, book seats with live map visualization</li>
+        <li>RabbitMQ queue handles concurrent bookings — last seat goes to one person, rest get notified</li>
+        <li>Next.js + Redux frontend, Express.js API backend</li>
+        <li>Dockerized and deployed to AWS ECS with MongoDB</li>
+      </ul>
+    </div>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">results</p>
+      <ul class="case-study-bullets">
+        <li>Async booking queue eliminated race conditions on seat availability</li>
+        <li>Map visualization made route evaluation instant vs. reading text descriptions</li>
+        <li>API stays responsive under concurrent booking pressure</li>
+      </ul>
+    </div>
+
+    <ul class="detail-stack" aria-label="Tech stack"><li>next.js</li><li>react</li><li>redux</li><li>express.js</li><li>rabbitmq</li><li>mongodb</li><li>docker</li><li>aws ecs</li></ul>
+    <nav class="pager" aria-label="More projects" data-pager></nav>
+  </section>
+
+  <section class="view" hidden id="project-regai">
+    <a href="#work" class="back-link">← Back</a>
+    <nav class="crumbs" aria-label="Breadcrumb" data-crumbs></nav>
+    <h2 class="detail-title">RegAI</h2>
+    <p class="detail-year">2026</p>
+    <div class="detail-links"><a href="https://github.com/ananya-mh/RegAI" target="_blank" rel="noopener">Code ↗</a></div>
+    <p class="case-study-summary">An AI compliance platform that turns policy documents into actionable gap analysis reports.</p>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">the problem</p>
+      <ul class="case-study-bullets">
+        <li>Compliance audits take weeks of manual cross-referencing against regulatory frameworks</li>
+        <li>Every new regulation or policy update means starting from scratch</li>
+      </ul>
+    </div>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">how it works</p>
+      <ul class="case-study-bullets">
+        <li>Upload policy docs, pick a framework (GDPR, SOC 2, HIPAA), get a gap analysis in minutes</li>
+        <li>LangGraph multi-agent pipeline — one agent retrieves clauses, one maps gaps, one generates the report</li>
+        <li>Dual vector stores: FAISS for fast keyword retrieval, Chroma for semantic search</li>
+        <li>Every finding cites the exact clause and policy section it references</li>
+        <li>Next.js frontend, FastAPI backend, deployed to GCP Cloud Run with CI/CD via GitHub Actions</li>
+      </ul>
+    </div>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">results</p>
+      <ul class="case-study-bullets">
+        <li>Supports three regulatory frameworks out of the box</li>
+        <li>Dual vector store approach improved retrieval relevance over single-store setups</li>
+        <li>Fully cited reports — no black-box findings</li>
+      </ul>
+    </div>                                             
+
+    <ul class="detail-stack" aria-label="Tech stack"><li>fastapi</li><li>next.js</li><li>langgraph</li><li>mcp</li><li>faiss</li><li>chroma</li><li>postgresql</li><li>docker</li><li>gcp cloud run</li><li>github actions</li></ul>
+    <nav class="pager" aria-label="More projects" data-pager></nav>
   </section>
 
   <section class="view" hidden id="project-sous">
-    <p class="section-label"><a href="#work" class="back-link">← back to work</a></p>
+    <a href="#work" class="back-link">← Back</a>
+    <nav class="crumbs" aria-label="Breadcrumb" data-crumbs></nav>
     <h2 class="detail-title">Sous: Meal Planning AI</h2>
     <p class="detail-year">2026</p>
     <p class="case-study-summary">A meal planner that takes a request in plain English and returns recipes, dietary substitutions, and a combined grocery list.</p>
@@ -400,202 +653,16 @@
       </ul>
     </div>
 
-    <p class="detail-stack">fastapi · react · mysql · bert · llm · ner · huggingface</p>
-  </section>
-
-  <section class="view" hidden id="project-regai">
-    <p class="section-label"><a href="#work" class="back-link">← back to work</a></p>
-    <h2 class="detail-title">RegAI</h2>
-    <p class="detail-year">2026</p>
-    <div class="detail-links"><a href="https://github.com/ananya-mh/RegAI" target="_blank">github</a></div>
-    <p class="case-study-summary">An AI compliance platform that turns policy documents into actionable gap analysis reports.</p>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">the problem</p>
-      <ul class="case-study-bullets">
-        <li>Compliance audits take weeks of manual cross-referencing against regulatory frameworks</li>
-        <li>Every new regulation or policy update means starting from scratch</li>
-      </ul>
-    </div>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">how it works</p>
-      <ul class="case-study-bullets">
-        <li>Upload policy docs, pick a framework (GDPR, SOC 2, HIPAA), get a gap analysis in minutes</li>
-        <li>LangGraph multi-agent pipeline — one agent retrieves clauses, one maps gaps, one generates the report</li>
-        <li>Dual vector stores: FAISS for fast keyword retrieval, Chroma for semantic search</li>
-        <li>Every finding cites the exact clause and policy section it references</li>
-        <li>Next.js frontend, FastAPI backend, deployed to GCP Cloud Run with CI/CD via GitHub Actions</li>
-      </ul>
-    </div>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">results</p>
-      <ul class="case-study-bullets">
-        <li>Supports three regulatory frameworks out of the box</li>
-        <li>Dual vector store approach improved retrieval relevance over single-store setups</li>
-        <li>Fully cited reports — no black-box findings</li>
-      </ul>
-    </div>                                             
-
-    <p class="detail-stack">fastapi · next.js · langgraph · mcp · faiss · chroma · postgresql · docker · gcp cloud run · github actions</p>
-  </section>
-
-  <section class="view" hidden id="project-support-agent">
-    <p class="section-label"><a href="#work" class="back-link">← back to work</a></p>
-    <h2 class="detail-title">AI Support Agent</h2>
-    <p class="detail-year">2026</p>
-    <div class="detail-links"><a href="https://github.com/ananya-mh/developer-support-tool" target="_blank">github</a></div>
-    <p class="case-study-summary">A developer tool that answers technical questions using 1,070+ chunks of Firebase documentation.</p>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">the problem</p>
-      <ul class="case-study-bullets">
-        <li>Firebase docs are massive and fragmented across guides, references, and tutorials</li>
-        <li>Built-in search struggles with questions that span multiple products</li>
-      </ul>
-    </div>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">how it works</p>
-      <ul class="case-study-bullets">
-        <li>1,070+ doc chunks embedded into Pinecone for semantic search</li>
-        <li>Gemini API generates grounded answers with citations from retrieved chunks</li>
-        <li>Exposed via MCP — plugs into any MCP-compatible AI coding assistant</li>
-        <li>Node.js backend, React frontend, MongoDB for conversation history</li>
-        <li>Containerized and deployed on GCP</li>
-      </ul>
-    </div>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">results</p>
-      <ul class="case-study-bullets">
-        <li>Answers grounded in actual docs, not hallucinated content</li>
-        <li>Chunking strategy and embedding quality were the biggest levers for answer quality</li>
-        <li>MCP integration makes the tool usable beyond its own UI</li>
-      </ul>
-    </div>
-
-    <p class="detail-stack">node.js · react · mongodb · gemini api · pinecone · mcp · docker · gcp</p>
-  </section>
-
-  <section class="view" hidden id="project-flowride">
-    <p class="section-label"><a href="#work" class="back-link">← back to work</a></p>
-    <h2 class="detail-title">FlowRide</h2>
-    <p class="detail-year">2025</p>
-    <div class="detail-links"><a href="https://github.com/ananya-mh/FlowRide" target="_blank">github</a></div>
-    <p class="case-study-summary">A ride-sharing platform with real-time map routing and async booking.</p>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">the problem</p>
-      <ul class="case-study-bullets">
-        <li>Informal ride-sharing relies on manual coordination — forums, DMs, no guarantees</li>
-        <li>No way to see routes on a map, book instantly, or handle payments in one place</li>
-      </ul>
-    </div>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">how it works</p>
-      <ul class="case-study-bullets">
-        <li>Post rides, search by route, book seats with live map visualization</li>
-        <li>RabbitMQ queue handles concurrent bookings — last seat goes to one person, rest get notified</li>
-        <li>Next.js + Redux frontend, Express.js API backend</li>
-        <li>Dockerized and deployed to AWS ECS with MongoDB</li>
-      </ul>
-    </div>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">results</p>
-      <ul class="case-study-bullets">
-        <li>Async booking queue eliminated race conditions on seat availability</li>
-        <li>Map visualization made route evaluation instant vs. reading text descriptions</li>
-        <li>API stays responsive under concurrent booking pressure</li>
-      </ul>
-    </div>
-
-    <p class="detail-stack">next.js · react · redux · express.js · rabbitmq · mongodb · docker · aws ecs</p>
-  </section>
-
-  <section class="view" hidden id="project-rebalance">
-    <p class="section-label"><a href="#work" class="back-link">← back to work</a></p>
-    <h2 class="detail-title">Rebalance AI</h2>
-    <p class="detail-year">2025</p>
-    <div class="detail-links"><a href="https://github.com/ananya-mh/Rebalance-AI" target="_blank">github</a></div>
-    <p class="case-study-summary">An ML pipeline that predicts Bluebikes demand across Boston so stations get restocked proactively.</p>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">the problem</p>
-      <ul class="case-study-bullets">
-        <li>Stations run empty in high-traffic areas while others overflow with unused bikes</li>
-        <li>Restocking is reactive — crews respond after stations are already empty</li>
-      </ul>
-    </div>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">how it works</p>
-      <ul class="case-study-bullets">
-        <li>Airflow-orchestrated pipeline runs monthly: ingest data, engineer features, train, evaluate</li>
-        <li>Features include time-of-day patterns, weather correlations, seasonal trends</li>
-        <li>MLflow tracks every experiment — hyperparameters, metrics, artifacts</li>
-        <li>DVC versions training data alongside code</li>
-        <li>Dockerized on GCP with GitHub Actions CI/CD</li>
-      </ul>
-    </div>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">results</p>
-      <ul class="case-study-bullets">
-        <li>Runs autonomously with monthly retrains, no manual triggers</li>
-        <li>Easy to compare model iterations and roll back underperformers via MLflow</li>
-        <li>DVC solved the "which data did this model train on" problem</li>
-      </ul>
-    </div>
-
-    <p class="detail-stack">python · airflow · mlflow · dvc · docker · gcp · github actions</p>
-  </section>
-
-  <section class="view" hidden id="project-ehr">
-    <p class="section-label"><a href="#work" class="back-link">← back to work</a></p>
-    <h2 class="detail-title">EHR Sync Platform</h2>
-    <p class="detail-year">2025</p>
-    <div class="detail-links"><a href="https://github.com/ananya-mh/EHR-Sync-Pipeline" target="_blank">github</a></div>
-    <p class="case-study-summary">A real-time sync layer that keeps patient records consistent across multiple hospital systems.</p>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">the problem</p>
-      <ul class="case-study-bullets">
-        <li>Hospitals run multiple EHR systems that don't sync with each other</li>
-        <li>Stale or conflicting patient data across systems is a safety risk</li>
-      </ul>
-    </div>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">how it works</p>
-      <ul class="case-study-bullets">
-        <li>Kafka event backbone — each source system publishes record updates to topics</li>
-        <li>Stream processor applies conflict resolution (timestamp-based, field-level merging)</li>
-        <li>PostgreSQL serves as the single source of truth</li>
-        <li>Airflow batch job runs periodic reconciliation as a safety net</li>
-      </ul>
-    </div>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">results</p>
-      <ul class="case-study-bullets">
-        <li>Handles high-throughput updates without bottlenecking</li>
-        <li>Field-level conflict resolution preserves concurrent updates instead of dropping one</li>
-        <li>Batch reconciliation catches edge cases where event ordering gets tricky</li>
-      </ul>
-    </div>
-
-    <p class="detail-stack">kafka · postgresql · airflow · docker</p>
+    <ul class="detail-stack" aria-label="Tech stack"><li>fastapi</li><li>react</li><li>mysql</li><li>bert</li><li>llm</li><li>ner</li><li>huggingface</li></ul>
+    <nav class="pager" aria-label="More projects" data-pager></nav>
   </section>
 
   <section class="view" hidden id="project-nyt">
-    <p class="section-label"><a href="#work" class="back-link">← back to work</a></p>
+    <a href="#work" class="back-link">← Back</a>
+    <nav class="crumbs" aria-label="Breadcrumb" data-crumbs></nav>
     <h2 class="detail-title">NYT Strands Solver</h2>
     <p class="detail-year">2025</p>
-    <div class="detail-links"><a href="https://github.com/ananya-mh/AI-Strands-Solver" target="_blank">github</a></div>
+    <div class="detail-links"><a href="https://github.com/ananya-mh/AI-Strands-Solver" target="_blank" rel="noopener">Code ↗</a></div>
     <p class="case-study-summary">An AI solver for the NYT Strands puzzle that finds the exact set of themed words covering every cell in the grid with no overlaps.</p>
 
     <div class="case-study-section">
@@ -627,11 +694,172 @@
       </ul>
     </div>
 
-    <p class="detail-stack">python · sbert · trie · dfs · csp · dancing links · pygame</p>
-  </section>  
+    <ul class="detail-stack" aria-label="Tech stack"><li>python</li><li>sbert</li><li>trie</li><li>dfs</li><li>csp</li><li>dancing links</li><li>pygame</li></ul>
+    <nav class="pager" aria-label="More projects" data-pager></nav>
+  </section>
+
+  <section class="view" hidden id="project-inference-reliability">
+    <a href="#work" class="back-link">← Back</a>
+    <nav class="crumbs" aria-label="Breadcrumb" data-crumbs></nav>
+    <h2 class="detail-title">AI Inference Reliability Platform</h2>
+    <p class="detail-year">2026</p>
+    <div class="detail-links"><a href="https://github.com/ananya-mh/Inference-Reliability-Platform" target="_blank" rel="noopener">Code ↗</a></div>
+    <p class="case-study-summary">A distributed observability platform for monitoring inference service health and detecting cascading failures in real time.</p>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">the problem</p>
+      <ul class="case-study-bullets">
+        <li>Inference services fail silently or cascade across dependent microservices, and traditional monitoring tools don't capture the dependency chain</li>
+        <li>Incident triage is slow because metrics are scattered across services with no unified view of what went wrong and why</li>
+      </ul>
+    </div>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">how it works</p>
+      <ul class="case-study-bullets">
+        <li>Kubernetes-deployed services with per-service autoscaling, separated liveness/readiness probes, and chaos-injectable endpoints for reliability testing under variable traffic</li>
+        <li>Kafka streams service metrics in real time from every containerized microservice</li>
+        <li>Redis caches live service status for instant health checks; PostgreSQL stores historical incidents for trend analysis</li>
+        <li>Service dependency graph correlates failures across upstream and downstream services</li>
+        <li>LLM-powered root-cause analysis ingests correlated failure data and generates actionable incident summaries</li>
+      </ul>
+    </div>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">results</p>
+      <ul class="case-study-bullets">
+        <li>Reduced incident triage time by surfacing correlated failures and root causes automatically</li>
+        <li>Chaos-injectable endpoints enabled proactive reliability testing before failures hit production traffic</li>
+        <li>Dependency graph correlation caught cascading failures that per-service monitoring missed entirely</li>
+      </ul>
+    </div>
+
+    <ul class="detail-stack" aria-label="Tech stack"><li>python</li><li>java</li><li>typescript</li><li>kubernetes</li><li>kafka</li><li>redis</li><li>postgresql</li><li>docker</li></ul>
+    <nav class="pager" aria-label="More projects" data-pager></nav>
+  </section>
+
+  <section class="view" hidden id="project-support-agent">
+    <a href="#work" class="back-link">← Back</a>
+    <nav class="crumbs" aria-label="Breadcrumb" data-crumbs></nav>
+    <h2 class="detail-title">AI Support Agent</h2>
+    <p class="detail-year">2026</p>
+    <div class="detail-links"><a href="https://github.com/ananya-mh/developer-support-tool" target="_blank" rel="noopener">Code ↗</a></div>
+    <p class="case-study-summary">A developer tool that answers technical questions using 1,070+ chunks of Firebase documentation.</p>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">the problem</p>
+      <ul class="case-study-bullets">
+        <li>Firebase docs are massive and fragmented across guides, references, and tutorials</li>
+        <li>Built-in search struggles with questions that span multiple products</li>
+      </ul>
+    </div>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">how it works</p>
+      <ul class="case-study-bullets">
+        <li>1,070+ doc chunks embedded into Pinecone for semantic search</li>
+        <li>Gemini API generates grounded answers with citations from retrieved chunks</li>
+        <li>Exposed via MCP — plugs into any MCP-compatible AI coding assistant</li>
+        <li>Node.js backend, React frontend, MongoDB for conversation history</li>
+        <li>Containerized and deployed on GCP</li>
+      </ul>
+    </div>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">results</p>
+      <ul class="case-study-bullets">
+        <li>Answers grounded in actual docs, not hallucinated content</li>
+        <li>Chunking strategy and embedding quality were the biggest levers for answer quality</li>
+        <li>MCP integration makes the tool usable beyond its own UI</li>
+      </ul>
+    </div>
+
+    <ul class="detail-stack" aria-label="Tech stack"><li>node.js</li><li>react</li><li>mongodb</li><li>gemini api</li><li>pinecone</li><li>mcp</li><li>docker</li><li>gcp</li></ul>
+    <nav class="pager" aria-label="More projects" data-pager></nav>
+  </section>
+
+  <section class="view" hidden id="project-ehr">
+    <a href="#work" class="back-link">← Back</a>
+    <nav class="crumbs" aria-label="Breadcrumb" data-crumbs></nav>
+    <h2 class="detail-title">EHR Sync Platform</h2>
+    <p class="detail-year">2025</p>
+    <div class="detail-links"><a href="https://github.com/ananya-mh/EHR-Sync-Pipeline" target="_blank" rel="noopener">Code ↗</a></div>
+    <p class="case-study-summary">A real-time sync layer that keeps patient records consistent across multiple hospital systems.</p>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">the problem</p>
+      <ul class="case-study-bullets">
+        <li>Hospitals run multiple EHR systems that don't sync with each other</li>
+        <li>Stale or conflicting patient data across systems is a safety risk</li>
+      </ul>
+    </div>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">how it works</p>
+      <ul class="case-study-bullets">
+        <li>Kafka event backbone — each source system publishes record updates to topics</li>
+        <li>Stream processor applies conflict resolution (timestamp-based, field-level merging)</li>
+        <li>PostgreSQL serves as the single source of truth</li>
+        <li>Airflow batch job runs periodic reconciliation as a safety net</li>
+      </ul>
+    </div>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">results</p>
+      <ul class="case-study-bullets">
+        <li>Handles high-throughput updates without bottlenecking</li>
+        <li>Field-level conflict resolution preserves concurrent updates instead of dropping one</li>
+        <li>Batch reconciliation catches edge cases where event ordering gets tricky</li>
+      </ul>
+    </div>
+
+    <ul class="detail-stack" aria-label="Tech stack"><li>kafka</li><li>postgresql</li><li>airflow</li><li>docker</li></ul>
+    <nav class="pager" aria-label="More projects" data-pager></nav>
+  </section>
+
+  <section class="view" hidden id="project-rebalance">
+    <a href="#work" class="back-link">← Back</a>
+    <nav class="crumbs" aria-label="Breadcrumb" data-crumbs></nav>
+    <h2 class="detail-title">Rebalance AI</h2>
+    <p class="detail-year">2025</p>
+    <div class="detail-links"><a href="https://github.com/ananya-mh/Rebalance-AI" target="_blank" rel="noopener">Code ↗</a></div>
+    <p class="case-study-summary">An ML pipeline that predicts Bluebikes demand across Boston so stations get restocked proactively.</p>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">the problem</p>
+      <ul class="case-study-bullets">
+        <li>Stations run empty in high-traffic areas while others overflow with unused bikes</li>
+        <li>Restocking is reactive — crews respond after stations are already empty</li>
+      </ul>
+    </div>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">how it works</p>
+      <ul class="case-study-bullets">
+        <li>Airflow-orchestrated pipeline runs monthly: ingest data, engineer features, train, evaluate</li>
+        <li>Features include time-of-day patterns, weather correlations, seasonal trends</li>
+        <li>MLflow tracks every experiment — hyperparameters, metrics, artifacts</li>
+        <li>DVC versions training data alongside code</li>
+        <li>Dockerized on GCP with GitHub Actions CI/CD</li>
+      </ul>
+    </div>
+
+    <div class="case-study-section">
+      <p class="case-study-heading">results</p>
+      <ul class="case-study-bullets">
+        <li>Runs autonomously with monthly retrains, no manual triggers</li>
+        <li>Easy to compare model iterations and roll back underperformers via MLflow</li>
+        <li>DVC solved the "which data did this model train on" problem</li>
+      </ul>
+    </div>
+
+    <ul class="detail-stack" aria-label="Tech stack"><li>python</li><li>airflow</li><li>mlflow</li><li>dvc</li><li>docker</li><li>gcp</li><li>github actions</li></ul>
+    <nav class="pager" aria-label="More projects" data-pager></nav>
+  </section>
 
   <section class="view" hidden id="project-image-processor">
-    <p class="section-label"><a href="#work" class="back-link">← back to work</a></p>
+    <a href="#work" class="back-link">← Back</a>
+    <nav class="crumbs" aria-label="Breadcrumb" data-crumbs></nav>
     <h2 class="detail-title">ImagePro</h2>
     <p class="detail-year">2024</p>
     <p class="case-study-summary">A user-friendly Java image processing toolkit that simplified complex workflows into an accessible desktop tool for non-technical users.</p>
@@ -664,106 +892,9 @@
       </ul>
     </div>
 
-    <p class="detail-stack">java · swing · mvc · command pattern · junit</p>
+    <ul class="detail-stack" aria-label="Tech stack"><li>java</li><li>swing</li><li>mvc</li><li>command pattern</li><li>junit</li></ul>
+    <nav class="pager" aria-label="More projects" data-pager></nav>
   </section>
-
-  <section class="view" hidden id="project-moe-quantization">
-    <p class="section-label"><a href="#work" class="back-link">← back to work</a></p>
-    <h2 class="detail-title">Activation-Aware MoE Quantization</h2>
-    <p class="detail-year">2026</p>
-    <p class="case-study-summary">Profiling expert activation frequencies in OLMoE-1B-7B to test whether allocating quantization precision based on usage patterns preserves more quality than uniform quantization — all implemented from scratch in PyTorch.</p>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">the problem</p>
-      <ul class="case-study-bullets">
-        <li>MoE models have massive parameter counts but only activate a fraction of experts per token — uniform quantization treats all experts the same regardless of how often they're used</li>
-        <li>Aggressive INT4 compression saves memory but costs noticeable quality; INT8 is near-lossless but gives up half the compression</li>
-      </ul>
-    </div>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">how it works</p>
-      <ul class="case-study-bullets">
-        <li>Profiled expert activation frequencies across the model — a small subset of "hot" experts handles most tokens while many remain cold</li>
-        <li>Activation-aware strategy: hot experts quantized to INT8 (near-lossless), cold experts to INT4 (maximum compression)</li>
-        <li>All quantization implemented from scratch using PyTorch — no external quantization libraries</li>
-        <li>Benchmarked FP16 baseline, uniform INT8, uniform INT4, and activation-aware variants on perplexity and memory</li>
-      </ul>
-    </div>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">results</p>
-      <ul class="case-study-bullets">
-        <li>INT8 is effectively lossless — perplexity unchanged while halving expert memory (49.9% savings)</li>
-        <li>Uniform INT4 compresses 4x but costs 0.53 perplexity points</li>
-        <li>Activation-aware approach cuts INT4 degradation by two-thirds (0.18 points) with 57.6% memory savings</li>
-        <li>Expert activation frequencies are highly non-uniform, which is exactly why differential precision allocation works</li>
-      </ul>
-    </div>
-
-    <p class="detail-stack">python · pytorch · transformers · huggingface · quantization</p>
-  </section>
-
-  <section class="view" hidden id="project-moe-inference">
-    <p class="section-label"><a href="#work" class="back-link">← back to work</a></p>
-    <h2 class="detail-title">MoE LLM Inference on Multi-GPU Systems</h2>
-    <p class="detail-year">2026</p>
-    <div class="detail-links"><a href="https://github.com/ananya-mh/optimizing-moe-inference" target="_blank">github</a></div>
-    <p class="case-study-summary">A controlled comparison of parallelism strategies for serving Mixture-of-Experts models across GPUs — published at SIEDS 2026.</p>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">the problem</p>
-      <ul class="case-study-bullets">
-        <li>MoE models need multi-GPU serving, but it's unclear whether tensor parallelism, expert parallelism, or a hybrid approach is the right default</li>
-        <li>Emerging diffusion-based MoE architectures introduce routing overhead at every denoising step, with unknown throughput implications</li>
-      </ul>
-    </div>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">how it works</p>
-      <ul class="case-study-bullets">
-        <li>Benchmarked Tensor Parallelism (TP), Expert Parallelism (EP), and Hybrid (TP+EP) strategies on NVIDIA A100 GPUs across multiple MoE architectures</li>
-        <li>Varied request concurrency levels and measured throughput, latency, and resource utilization for each strategy</li>
-        <li>Statistical analysis (ANOVA) to decompose what actually drives throughput variance — strategy choice vs. system-level factors</li>
-        <li>Tested diffusion-based MoE architectures to quantify routing overhead at scale</li>
-      </ul>
-    </div>
-
-    <div class="case-study-section">
-      <p class="case-study-heading">results</p>
-      <ul class="case-study-bullets">
-        <li>TP is a strong default, but EP matches or exceeds TP for models with 60+ small experts</li>
-        <li>Naive Hybrid strategy severely underperforms both TP and EP in all tested configurations</li>
-        <li>Request concurrency explains 51.7% of throughput variance vs. just 6.6% for strategy choice — tune concurrency before picking a strategy</li>
-        <li>Diffusion-based MoE architectures suffer a 9.8x throughput penalty vs. dense models due to per-step routing overhead</li>
-      </ul>
-    </div>
-
-    <p class="detail-stack">python · pytorch · vllm · nvidia a100 · tensor parallelism · expert parallelism</p>
-  </section>
-
-  <section class="view" hidden id="research">
-      <p class="section-label"><a href="#work" class="back-link">← back to work</a></p>
-
-      <ul class="paper-list">
-
-        <li class="paper-item">
-          <div class="paper-header">
-            <span class="paper-title">Parallelism Strategies and Concurrency Effects for Mixture-of-Experts Inference on GPU Systems</span>
-            <span class="paper-year">2026</span>
-          </div>
-          <p class="paper-venue">SIEDS 2026</p>
-          <p class="paper-authors"><strong>Ananya Hegde</strong>, Akshata Kumble, Ravi Gupta</p>
-          <p class="paper-abstract">A controlled comparison of tensor parallelism, expert parallelism, and hybrid placement strategies for MoE inference on NVIDIA A100 GPUs — finding that request concurrency explains more throughput variance than strategy choice, and that EP matches or exceeds TP for models with 60+ experts.</p>
-          <div class="paper-links">
-            <a href="https://drive.google.com/file/d/1XpFSX8_OFuhgncVd9iJZpYI8DJCIiSdc/view?usp=sharing" target="_blank">pdf</a>
-            <a href="https://ieeexplore.ieee.org/document/11540265" target="_blank">ieee</a>
-            <a href="https://github.com/ananya-mh/optimizing-moe-inference" target="_blank">code</a>
-          </div>
-        </li>
-
-      </ul>
-    </section>
 </div>
 </main>
 
@@ -784,6 +915,7 @@
 </div>
 
 <div id="announcer" class="vh" aria-live="polite"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"><span></span></div>
 
 <script src="js/main.js"></script>
 <script src="js/home.js"></script>

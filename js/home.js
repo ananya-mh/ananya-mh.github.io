@@ -1,4 +1,4 @@
-// Homepage interactions: split-flap board and sticky notes.
+// Homepage interactions: split-flap board, About photo stack and sticky notes.
 // Uses announce() from js/main.js, which loads first.
 
 (() => {
@@ -59,6 +59,36 @@
           setTimeout(() => setCell(cell, ch), 90);  // swap the letter while the tile is edge-on
         }, c * 8 + r * 20);
       }));
+    });
+  }
+
+  // ── About photo stack: "Flip" cycles the three slots ──
+  const photoTop = document.getElementById('photoTop');
+  const flipBtn = document.getElementById('photoFlip');
+  if (photoTop && flipBtn) {
+    const slots = Array.from(photoTop.querySelectorAll('.photo-slot'));
+    const caption = document.getElementById('photoCaption');
+    const count = document.getElementById('photoCount');
+    const ROTATIONS = [-1.5, 1.5, -0.5];  // per slot, from the design
+    let shown = 0;
+
+    const show = n => {
+      slots.forEach((slot, k) => { slot.hidden = k !== n; });
+      caption.textContent = slots[n].dataset.caption;
+      photoTop.style.setProperty('--r', ROTATIONS[n % ROTATIONS.length] + 'deg');
+      count.textContent = (n + 1) + ' / ' + slots.length + ' · click to flip →';
+    };
+
+    photoTop.addEventListener('animationend', () => photoTop.classList.remove('is-turning'));
+    flipBtn.addEventListener('click', () => {
+      shown = (shown + 1) % slots.length;
+      if (reduceMotion.matches) { show(shown); return; }
+      // turn the photo edge-on, swap it at the midpoint (200ms total)
+      photoTop.classList.remove('is-turning');
+      void photoTop.offsetWidth;
+      photoTop.classList.add('is-turning');
+      const target = shown;
+      setTimeout(() => show(target), 100);
     });
   }
 
