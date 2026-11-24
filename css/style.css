@@ -16,8 +16,8 @@
   --c2: #e3edc8;
   --c3: #f2efe2;
   --c4: #cfdbe8;      /* slate blue: Agents + retrieval, cat, every 4th note */
-  --cta: #93b2d4;     /* accent: coffee doodle */
-  --pop: #3e6a9e;     /* heart doodle */
+  --cta: #93b2d4;     /* accent (currently unused) */
+  --pop: #3e6a9e;     /* blue push pins */
   --placeholder: #eadfc8;
   --rule: rgba(29, 29, 27, 0.18);
   --shadow: 0 12px 26px rgba(29, 29, 27, 0.12);
@@ -297,6 +297,7 @@ img { display: block; max-width: 100%; }
 }
 
 .card-flap {
+  position: relative;
   transform: rotate(1deg);
   background: var(--paper);
   padding: 20px;
@@ -358,18 +359,41 @@ img { display: block; max-width: 100%; }
   100% { transform: rotateX(0deg); }
 }
 
-/* doodle stickers (decorative), pinned to card corners so they stay clear of text */
-.doodle {
-  position: absolute;
-  z-index: 4;
-  pointer-events: none;
-  filter: drop-shadow(0 3px 4px rgba(29, 29, 27, 0.18));
+/* pinboard hardware (decorative). Each piece sits inside the card it holds, so it
+   follows the card's rotation and hover lift and stays above the card's content. */
+.pin, .tape, .binder-clip { position: absolute; z-index: 5; pointer-events: none; }
+
+.pin {
+  top: -9px;                 /* centre of the pin on the card's top edge */
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, rgba(255, 255, 255, 0.75) 0 2px, rgba(255, 255, 255, 0) 3.5px), var(--pin-color);
+  box-shadow: 2px 4px 4px rgba(29, 29, 27, 0.32), inset -2px -3px 3px rgba(0, 0, 0, 0.28);
 }
-.doodle svg { display: block; }
-.doodle-grid  { top: -34px;    right: -26px; transform: rotate(10deg); }  /* intro card */
-.doodle-mug   { bottom: -40px; right: -36px; transform: rotate(-6deg); }  /* polaroid */
-.doodle-chip  { bottom: -48px; left: -40px;  transform: rotate(8deg); }   /* education card */
-.doodle-heart { top: -36px;    right: -24px; transform: rotate(12deg); }  /* chips card */
+.pin-blue  { --pin-color: var(--pop); }     /* #3e6a9e */
+.pin-green { --pin-color: var(--strong); }  /* #2f5d3a */
+
+.tape {
+  top: -10px;
+  width: 86px;
+  height: 26px;
+  background: rgba(236, 229, 210, 0.82);
+  box-shadow: 0 1px 2px rgba(29, 29, 27, 0.10);
+  /* ragged ends */
+  clip-path: polygon(0 12%, 3% 0, 97% 10%, 100% 0, 100% 88%, 97% 100%, 3% 90%, 0 100%);
+}
+.tape-left  { left: -22px;  transform: rotate(-38deg); }
+.tape-right { right: -22px; transform: rotate(38deg); }
+
+.binder-clip {
+  top: -30px;                /* overlaps the card by about half its height */
+  left: 44px;
+  display: block;
+  filter: drop-shadow(1px 3px 3px rgba(29, 29, 27, 0.28));
+}
 
 /* the cat sticker is a real button (easter egg) */
 .doodle-cat {
@@ -401,6 +425,7 @@ img { display: block; max-width: 100%; }
 }
 
 .status-card {
+  position: relative;
   width: 340px;
   max-width: 100%;
   background: var(--white);
@@ -932,10 +957,8 @@ img { display: block; max-width: 100%; }
 
 /* ── Responsive ── */
 
-/* below the full four-column collage: drop the decorative stickers so they
-   can never cover text, and let the cat sit in the flow under the area notes */
+/* below the full four-column collage, the cat sits in the flow under the area notes */
 @media (max-width: 1239px) {
-  .doodle { display: none; }
   .doodle-cat { position: static; align-self: center; }
   .card-edu { margin-top: 60px; }
   .card-polaroid { margin-top: 50px; margin-left: 16px; }  /* the overlap only works at full width */
@@ -954,7 +977,7 @@ img { display: block; max-width: 100%; }
   .card-intro { order: -1; min-height: 0; padding: 26px 24px; }
   .card-intro h1 { font-size: clamp(52px, 16vw, 78px); }
   .card-edu { --r: -1deg; }
-  .card-polaroid { --r: 1.5deg; max-width: 280px; }
+  .card-polaroid { --r: 1.5deg; max-width: min(280px, calc(100% - 44px)); }  /* room for the corner tape */
   .card-polaroid img { height: auto; aspect-ratio: 1; }
   .card-chips { margin-left: 0; }
 

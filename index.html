@@ -36,12 +36,7 @@
 
     <div class="collage">
       <div class="card card-edu lift">
-        <div class="doodle doodle-chip" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="72" height="72">
-            <g fill="#ffffff" stroke="#ffffff" stroke-width="9" stroke-linejoin="round"><rect x="14" y="14" width="36" height="36" rx="3"/></g>
-            <g style="fill: var(--c3)" stroke="#1d1d1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="14" width="36" height="36" rx="3"/><rect x="23" y="23" width="18" height="18" rx="1"/><path d="M22 14 V7 M32 14 V7 M42 14 V7 M22 50 V57 M32 50 V57 M42 50 V57 M14 22 H7 M14 32 H7 M14 42 H7 M50 22 H57 M50 32 H57 M50 42 H57" fill="none"/></g>
-          </svg>
-        </div>
+        <span class="pin pin-blue" aria-hidden="true"></span>
         <p class="kicker">prev. &amp; education</p>
         <div><p class="role">M.S. Computer Science</p><p class="org">@ Northeastern</p></div>
         <div><p class="role">Trainee Engineer</p><p class="org">@ Elanco</p></div>
@@ -53,13 +48,12 @@
       </div>
 
       <div class="card card-intro lift">
-        <div class="doodle doodle-grid" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="66" height="66">
-            <g fill="#ffffff" stroke="#ffffff" stroke-width="9" stroke-linejoin="round"><rect x="12" y="12" width="40" height="40"/></g>
-            <g style="fill: var(--c1)" stroke="#1d1d1b" stroke-width="2.4" stroke-linejoin="round"><rect x="12" y="12" width="40" height="40"/><path d="M25.3 12 V52 M38.6 12 V52 M12 25.3 H52 M12 38.6 H52" fill="none"/></g>
-            <rect x="13.5" y="13.5" width="10.5" height="10.5" fill="#1d1d1b"/><rect x="40" y="40" width="10.5" height="10.5" fill="#1d1d1b"/>
-          </svg>
-        </div>
+        <!-- binder clip (decorative) -->
+        <svg class="binder-clip" aria-hidden="true" focusable="false" viewBox="0 0 56 56" width="56" height="56">
+          <path d="M18 30 V8 Q18 3 23 3 H33 Q38 3 38 8 V30" fill="none" stroke="#9a9a96" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M6 28 H50 L45 54 H11 Z" fill="#1d1d1b"/>
+          <path d="M9 31 H47" stroke="#4a4a47" stroke-width="1.5"/>
+        </svg>
         <div class="intro-top">
           <p class="kicker">hi, i’m</p>
           <h1>Ananya Hegde</h1>
@@ -69,12 +63,8 @@
       </div>
 
       <figure class="card card-polaroid lift">
-        <div class="doodle doodle-mug" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="70" height="70">
-            <g fill="#ffffff" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 24 H42 V44 A10 10 0 0 1 32 54 H22 A10 10 0 0 1 12 44 Z"/><path d="M42 30 H46 A6 6 0 0 1 46 42 H42"/></g>
-            <g style="fill: var(--cta)" stroke="#1d1d1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 24 H42 V44 A10 10 0 0 1 32 54 H22 A10 10 0 0 1 12 44 Z"/><path d="M42 30 H46 A6 6 0 0 1 46 42 H42" fill="none"/><path d="M21 8 Q25 13 21 18 M31 8 Q35 13 31 18" fill="none"/></g>
-          </svg>
-        </div>
+        <span class="tape tape-left" aria-hidden="true"></span>
+        <span class="tape tape-right" aria-hidden="true"></span>
         <picture>
           <source srcset="portrait.webp" type="image/webp">
           <img src="portrait.jpg" alt="Portrait of Ananya Hegde" width="600" height="600" fetchpriority="high">
@@ -84,6 +74,7 @@
 
       <div class="board-col">
         <div class="card card-flap">
+          <span class="pin pin-green" aria-hidden="true"></span>
           <p class="kicker">Ananya Hegde — software + AI engineer</p>
           <button type="button" class="flap" id="flap" aria-label="Board reads: MAKING MODELS FAST &amp; STURDY. Click to flip.">
             <!-- js/home.js rebuilds this as split-flap tiles; plain text is the no-JS fallback -->
@@ -92,12 +83,7 @@
           <p class="hint">click the board to flip it</p>
         </div>
         <div class="card card-chips lift">
-        <div class="doodle doodle-heart" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="64" height="64">
-            <path d="M32 54 C9 40 7 20 20 15 C27 13 31 18 32 21 C33 18 37 13 44 15 C57 20 55 40 32 54 Z" fill="#ffffff" stroke="#ffffff" stroke-width="9" stroke-linejoin="round"/>
-            <path d="M32 54 C9 40 7 20 20 15 C27 13 31 18 32 21 C33 18 37 13 44 15 C57 20 55 40 32 54 Z" style="fill: var(--pop)" stroke="#1d1d1b" stroke-width="2.4" stroke-linejoin="round"/>
-          </svg>
-        </div>
+          <span class="pin pin-blue" aria-hidden="true"></span>
           <p class="kicker">what I work on:</p>
           <ul class="chips">
             <li>LLM inference</li>
@@ -113,6 +99,7 @@
     <!-- next steps: status + area shortcuts -->
     <div class="next-steps">
       <div class="status-card">
+        <span class="pin pin-green" aria-hidden="true"></span>
         <p class="status-title"><span class="status-dot" aria-hidden="true"></span>Open to new-grad SWE + AI roles</p>
         <p class="status-sub">Happy to talk about inference, infrastructure or agents.</p>
         <div class="status-links">
