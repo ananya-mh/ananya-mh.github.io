@@ -16,7 +16,7 @@ Use a local server rather than opening `index.html` directly, so links like `/re
 | file | what it does |
 |---|---|
 | `index.html` | Every page: the homepage sections, the "All projects" list and each project's detail page |
-| `css/style.css` | All styles. Colors and fonts are CSS variables at the top (the "Pink + green" palette) |
+| `css/style.css` | All styles. Colors and fonts are CSS variables at the top (green with slate blue accents) |
 | `js/main.js` | Routing, work tabs, scroll-spy, breadcrumbs and previous/next, the cat dialog, the cursor dot |
 | `js/home.js` | Split-flap board, About photo flip, sticky notes |
 | `portrait.webp` / `portrait.jpg` | Portrait (600 px WebP with JPEG fallback). `img.jpeg` is the unused 400 KB original |

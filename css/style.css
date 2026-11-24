@@ -1,6 +1,6 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* ── Tokens: "Pink + green" palette (green leads, pink accents) ── */
+/* ── Tokens: green leads, slate blue accents ── */
 :root {
   --bg: #faf6ef;
   --bg-90: rgba(250, 246, 239, 0.9);   /* sticky header */
@@ -15,9 +15,9 @@
   --c1: #c9dd9c;
   --c2: #e3edc8;
   --c3: #f2efe2;
-  --c4: #f7b9cd;
-  --cta: #f28fb0;
-  --pop: #d2384f;
+  --c4: #cfdbe8;      /* slate blue: Agents + retrieval, cat, every 4th note */
+  --cta: #93b2d4;     /* accent: coffee doodle */
+  --pop: #3e6a9e;     /* heart doodle */
   --placeholder: #eadfc8;
   --rule: rgba(29, 29, 27, 0.18);
   --shadow: 0 12px 26px rgba(29, 29, 27, 0.12);
