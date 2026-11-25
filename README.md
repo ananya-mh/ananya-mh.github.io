@@ -45,7 +45,7 @@ The homepage is one scrolling page: `#top` (with Featured builds), `#experience`
 
 ## Things to fill in
 
-- **`resume.pdf`:** add it to the repo root. Every Résumé link points to `/resume.pdf` and will 404 until then (search for `TODO(resume)`).
+- **`resume.pdf`:** add it to the repo root. Every Resume link points to `/resume.pdf` and will 404 until then (search for `TODO(resume)`).
 - **About photos:** slots 2 and 3 in the photo stack are placeholders (`TODO(photos)`). Replace each placeholder `<div class="photo-slot photo-placeholder">` with a `<picture>` like slot 1.
 - **About photo 3 caption:** `[ caption ]` (`TODO(caption)`), the `data-caption` of the third slot.
 
@@ -81,4 +81,4 @@ Chrome is tested headless at 1280, 1024, 768, 390 and 320 px. Check these in Saf
 - [ ] Cursor dot follows the mouse and grows over links, and is absent on an iPhone
 - [ ] The cat peeks out between the name card and the polaroid with no white box around it (`mix-blend-mode`), and on narrow windows over the education card
 - [ ] The cat opens the dialog; Esc closes it and focus returns to the cat
-- [ ] On a phone: no sideways scrolling, and the header (logo + nav; Résumé is in the status card) fits on one line. On a 320px phone the nav scrolls sideways inside its pill
+- [ ] On a phone: no sideways scrolling, and the header (logo + nav; Resume is on the education card) fits on one line. On a 320px phone the nav scrolls sideways inside its pill

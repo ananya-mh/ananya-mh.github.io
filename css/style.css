@@ -211,7 +211,6 @@ img { display: block; max-width: 100%; }
 .pill:active { transform: scale(0.97); }
 .pill-strong, .pill-strong:hover { background: var(--strong); border-color: var(--strong); color: var(--on-strong); }
 .pill-white, .pill-white:hover { background: var(--white); }
-.pill-sm { min-height: 46px; padding: 0 18px; font-size: 16px; font-weight: 500; }
 
 .btn-strong {
   min-height: 44px;
@@ -394,8 +393,6 @@ img { display: block; max-width: 100%; }
 }
 .status-title { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; }
 .status-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--strong); }
-.status-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.status-links .pill-sm { min-height: 36px; padding: 0 16px; font-size: 15px; }
 
 /* EMAIL / LINKEDIN: a compact two-row list */
 .status-contact {
@@ -1094,8 +1091,8 @@ img { display: block; max-width: 100%; }
   .pager-next { grid-column: auto; }
 }
 
-/* phones: four nav items and the Résumé button don't fit on one line, and a two-row sticky
-   header takes too much of the screen, so the header drops its Résumé button here
+/* phones: four nav items and the Resume button don't fit on one line, and a two-row sticky
+   header takes too much of the screen, so the header drops its Resume button here
    (the status card and education card at the top of the page both link to it) */
 @media (max-width: 560px) {
   .site-header .btn-ink { display: none; }
