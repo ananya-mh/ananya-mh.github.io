@@ -34,6 +34,47 @@
     });
   }
 
+  // ── Email address: click to copy ──
+  // Success shows "Copied ✓" for 2 seconds and is announced. If the browser can't copy, the
+  // address is left selected for a manual copy and the announcement says how; no pill.
+  const copyBtn = document.getElementById('copyEmail');
+  const copiedPill = document.getElementById('copiedPill');
+  if (copyBtn && copiedPill) {
+    const address = copyBtn.dataset.copy;
+    let hideTimer = 0;
+
+    const showCopied = () => {
+      copiedPill.hidden = false;
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => { copiedPill.hidden = true; }, 2000);
+      announce('Email address copied.');
+    };
+    const selectAddress = () => {
+      const range = document.createRange();
+      range.selectNodeContents(copyBtn);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    };
+    // older browsers: copy the selected text
+    const legacyCopy = () => {
+      try { selectAddress(); return document.execCommand('copy'); } catch (e) { return false; }
+    };
+
+    copyBtn.addEventListener('click', async () => {
+      copiedPill.hidden = true;
+      try {
+        if (!navigator.clipboard || !window.isSecureContext) throw new Error('clipboard unavailable');
+        await navigator.clipboard.writeText(address);
+        showCopied();
+      } catch (e) {
+        if (legacyCopy()) { window.getSelection().removeAllRanges(); showCopied(); return; }
+        selectAddress();  // manual fallback
+        announce('Couldn’t copy automatically. The address is selected: press Ctrl+C, or ⌘C on a Mac, to copy it.');
+      }
+    });
+  }
+
   // ── Sticky notes: front-end only, kept in memory, cleared on reload ──
   const toggle = document.getElementById('noteToggle');
   const form = document.getElementById('noteForm');

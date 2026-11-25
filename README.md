@@ -18,7 +18,7 @@ Use a local server rather than opening `index.html` directly, so links like `/re
 | `index.html` | Every page: the homepage sections, the "All projects" list and each project's detail page |
 | `css/style.css` | All styles. Colors and fonts are CSS variables at the top (green with slate blue accents) |
 | `js/main.js` | Routing, project tabs, scroll-spy, breadcrumbs and previous/next, the cat dialog, the cursor dot |
-| `js/home.js` | About photo flip, sticky notes |
+| `js/home.js` | About photo flip, click-to-copy email address, sticky notes |
 | `js/cat.js` | Tucks the peeking cat in behind the cards (see below) |
 | `portrait.webp` / `portrait.jpg` | Portrait (600 px WebP with JPEG fallback). `img.jpeg` is the unused 400 KB original |
 | `assets/binder-clip.png` | The binder clip on the name card (a trimmed, display-size copy of `assets/clip.png`) |
@@ -48,7 +48,6 @@ The homepage is one scrolling page: `#top` (with Featured builds), `#experience`
 - **`resume.pdf`:** add it to the repo root. Every Résumé link points to `/resume.pdf` and will 404 until then (search for `TODO(resume)`).
 - **About photos:** slots 2 and 3 in the photo stack are placeholders (`TODO(photos)`). Replace each placeholder `<div class="photo-slot photo-placeholder">` with a `<picture>` like slot 1.
 - **About photo 3 caption:** `[ caption ]` (`TODO(caption)`), the `data-caption` of the third slot.
-- **VAST Data Builders Challenge:** `[ project and year ]` in Recent highlights (`TODO(vast)`).
 
 ## The cat
 
@@ -65,6 +64,7 @@ It re-places itself on resize. The cat's height is `--cat-h` in `css/style.css`.
 - **Reduced motion** (`prefers-reduced-motion`) turns off the hover lifts, photo turn, pop-ins, page fades and the cursor dot.
 - **Cursor dot:** only appears for a mouse (`pointer: fine`), never on touch screens.
 - **Sticky notes:** kept in memory only, limited to 40 characters, and always inserted as plain text.
+- **Copy email** (top-right card): the address is a `<button>` that copies it with `navigator.clipboard.writeText`, shows "Copied ✓" for 2 seconds and announces it. If copying isn't allowed, it falls back to `document.execCommand('copy')`, and failing that leaves the address selected and announces how to copy it.
 
 ## Before publishing: Safari and Firefox checklist
 
@@ -74,6 +74,7 @@ Chrome is tested headless at 1280, 1024, 768, 390 and 320 px. Check these in Saf
 - [ ] Scrolling highlights Experience, Projects, About and Contact in turn
 - [ ] Project tabs filter the grid, and the address changes to `#work-…`
 - [ ] The logo goes to the top of the homepage, including from a project page
+- [ ] Clicking the email address in the top-right card copies it and shows "Copied ✓" for 2 seconds (Safari asks for clipboard permission the first time on some versions)
 - [ ] Arrow keys move between tabs, and the focus ring shows inside the tab
 - [ ] Open a project, press "← Back" and the browser back button: both return to the card
 - [ ] The photo flip animates, and stops with Reduce motion on

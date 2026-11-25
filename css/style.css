@@ -382,22 +382,77 @@ img { display: block; max-width: 100%; }
 
 
 
-/* status + recent highlights (top-right card) */
+/* status + contact (top-right card) */
 .card-status {
   position: relative;
   transform: rotate(1deg);
   background: var(--paper);
-  padding: 22px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 .status-title { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; }
 .status-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--strong); }
 .status-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.status-links .pill-sm { min-height: 44px; padding: 0 16px; font-size: 15px; }
+.status-links .pill-sm { min-height: 36px; padding: 0 16px; font-size: 15px; }
 
-/* small mono section labels (Recent highlights, Featured builds, Experience) */
+/* EMAIL / LINKEDIN: a compact two-row list */
+.status-contact {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  row-gap: 2px;
+  align-items: center;
+}
+.status-contact dt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-3);
+}
+.status-contact dd { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.copy-email, .status-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.copy-email {
+  padding: 0;
+  border: 0;
+  background: none;
+  max-width: 100%;
+  text-align: left;            /* on the narrowest phones it breaks after the @ */
+  cursor: copy;
+  -webkit-user-select: text;   /* so the manual-copy fallback can select it */
+  user-select: text;
+}
+.has-cursor-dot .copy-email { cursor: copy; }  /* keep the copy cursor even with the cursor dot */
+/* there's no room for the pill on the address's line, so it pops up just above the line's
+   right end, in the free space beside "Open to new-grad roles" (nothing moves) */
+.copied-pill {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 1px);
+  flex: none;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--strong);
+  color: var(--on-strong);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: pop-in 0.2s var(--spring);
+}
+
+/* small mono section labels (Featured builds, Experience) */
 .mono-label {
   font-family: var(--font-mono);
   font-size: 14px;
@@ -406,12 +461,6 @@ img { display: block; max-width: 100%; }
   text-transform: uppercase;
   color: var(--muted-3);
 }
-.highlights-title { font-size: 12px; padding-top: 14px; border-top: 1px solid rgba(29, 29, 27, 0.15); }
-.highlights { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-.highlights li { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
-.highlight-head { font-size: 16px; font-weight: 600; }
-.highlight-sub { font-size: 15px; line-height: 1.4; color: var(--muted-2); }
-.highlight-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; }
 
 /* featured builds */
 .featured { padding-top: 80px; display: flex; flex-direction: column; gap: 18px; }
@@ -1062,6 +1111,7 @@ img { display: block; max-width: 100%; }
 
 /* smallest phones: keep the nav on one line */
 @media (max-width: 360px) {
+  .copied-pill { position: static; }  /* no free space above: it sits under the address */
   .site-header { padding: 8px 10px; }
   .pill-nav { padding: 3px; font-size: 14px; }
   .pill-nav a { padding: 0 6px; }
@@ -1079,5 +1129,5 @@ img { display: block; max-width: 100%; }
   .photo-flip:hover, .photo-flip:active { transform: none; }
   .card-btn:hover, .detail-links a:hover, .pager-link:hover,
   .card-btn:active, .detail-links a:active, .pager-link:active { transform: none; }
-  .note, .popup-box, #home-view, .view, .photo-top.is-turning { animation: none; }
+  .note, .copied-pill, .popup-box, #home-view, .view, .photo-top.is-turning { animation: none; }
 }

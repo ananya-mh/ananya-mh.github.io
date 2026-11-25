@@ -79,23 +79,21 @@
         <div class="card card-status">
           <span class="pin pin-green" aria-hidden="true"></span>
           <p class="status-title"><span class="status-dot" aria-hidden="true"></span>Open to new-grad roles</p>
+          <dl class="status-contact">
+            <dt>Email</dt>
+            <dd>
+              <!-- the address is the copy button (js/home.js); "Copied ✓" appears beside it for 2 seconds -->
+              <button type="button" class="copy-email" id="copyEmail" title="Click to copy" data-copy="anu.mhegde@gmail.com" aria-describedby="copyEmailHint">anu.mhegde@<wbr>gmail.com</button>
+              <span class="vh" id="copyEmailHint">copies the address</span>
+              <span class="copied-pill" id="copiedPill" hidden>Copied ✓</span>
+            </dd>
+            <dt>LinkedIn</dt>
+            <dd><a class="status-link" href="https://www.linkedin.com/in/ananyamhegde/" target="_blank" rel="noopener">ananyamhegde ↗<span class="vh"> (LinkedIn, opens in a new tab)</span></a></dd>
+          </dl>
           <div class="status-links">
             <a class="pill pill-strong pill-sm" href="mailto:anu.mhegde@gmail.com">Email me</a>
             <a class="pill pill-sm" href="/resume.pdf" target="_blank" rel="noopener">Résumé ↗<span class="vh"> (PDF, opens in a new tab)</span></a>
           </div>
-          <h2 class="mono-label highlights-title" id="highlightsTitle">Recent highlights</h2>
-          <ul class="highlights" aria-labelledby="highlightsTitle">
-            <li>
-              <span class="highlight-head">First-author paper · IEEE SIEDS 2026</span>
-              <span class="highlight-sub">Parallelism strategies and concurrency effects for MoE inference on GPU systems</span>
-              <a class="highlight-link" href="https://ieeexplore.ieee.org/document/11540265" target="_blank" rel="noopener">Paper<span class="vh">: IEEE SIEDS 2026</span> ↗</a>
-            </li>
-            <li>
-              <span class="highlight-head">3rd place · VAST Data Builders Challenge</span>
-              <!-- TODO(vast): replace with the project and year -->
-              <span class="highlight-sub">[ project and year ]</span>
-            </li>
-          </ul>
         </div>
         <div class="card card-chips lift">
           <span class="pin pin-blue" aria-hidden="true"></span>
