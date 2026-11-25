@@ -98,15 +98,35 @@ img { display: block; max-width: 100%; }
   max-width: 1240px;
   margin: 0 auto;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: 12px;
 }
 
+/* logo (the design's "Computer screen"): far left, links to the top of the homepage */
+.site-logo {
+  flex: none;
+  margin-right: auto;
+  width: 48px;
+  height: 48px;               /* 48x48 tap target */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: transform 0.15s var(--spring);
+}
+.site-logo svg { display: block; }
+.site-logo:hover { transform: rotate(-4deg); }
+.site-logo:active { transform: scale(0.94); }
+.site-logo:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
 .pill-nav {
   display: flex;
   align-items: center;
+  min-width: 0;               /* may shrink; on the narrowest phones it scrolls sideways inside itself */
+  overflow-x: auto;
+  scrollbar-width: none;
   gap: 2px;
   padding: 6px;
   background: var(--white);
@@ -115,7 +135,17 @@ img { display: block; max-width: 100%; }
   font-size: 17px;
   font-weight: 500;
 }
+.pill-nav::-webkit-scrollbar { display: none; }
+/* fade at the right edge when some nav items are scrolled out of view (class set by js/main.js) */
+.pill-nav.is-overflowing {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+}
+.pill-nav.is-overflowing.at-end { -webkit-mask-image: none; mask-image: none; }
+.pill-nav a:focus-visible { outline-offset: -3px; }  /* stays inside the pill's scroll area */
 .pill-nav a {
+  flex: none;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -342,9 +372,11 @@ img { display: block; max-width: 100%; }
 .tape-right { right: -22px; transform: rotate(38deg); }
 
 .binder-clip {
-  top: -30px;                /* overlaps the card by about half its height */
+  top: -50px;                /* the black body straddles the card's top edge */
   left: 44px;
   display: block;
+  width: 64px;
+  height: auto;
   filter: drop-shadow(1px 3px 3px rgba(29, 29, 27, 0.28));
 }
 
@@ -514,7 +546,6 @@ img { display: block; max-width: 100%; }
 .tab[aria-selected="true"] { min-height: 56px; z-index: 2; }
 /* clip-path hides a normal outline, so the focus ring is drawn inside the tab */
 .tab:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; }
-.tab-all, .panel-all { background: var(--c3); }
 .tab-inference, .panel-inference { background: var(--strong); color: var(--white); }
 .tab-systems, .panel-systems { background: var(--c1); }
 .tab-agents, .panel-agents { background: var(--c4); }
@@ -969,12 +1000,12 @@ img { display: block; max-width: 100%; }
 
 @media (max-width: 760px) {
   .site-header { padding: 10px 12px; }
-  .site-header-inner { justify-content: center; gap: 8px; }
+  .site-header-inner { gap: 8px; }
   .pill-nav { padding: 4px; font-size: 16px; }
   .pill-nav a { min-height: 40px; padding: 0 12px; }
   .btn-ink { min-height: 44px; padding: 0 14px; font-size: 16px; }
 
-  .board { padding: 32px 16px 16px; }
+  .board { padding: 64px 16px 16px; }  /* room for the binder clip above the name card */
   .collage { flex-direction: column; align-items: center; gap: 28px; }
   .card-edu, .card-intro, .card-polaroid, .board-col { width: 100%; max-width: 400px; margin: 0; }
   .card-intro { order: -1; min-height: 0; padding: 26px 24px; }
@@ -1019,7 +1050,14 @@ img { display: block; max-width: 100%; }
    (the status card and education card at the top of the page both link to it) */
 @media (max-width: 560px) {
   .site-header .btn-ink { display: none; }
-  .pill-nav a { padding: 0 11px; }
+  .pill-nav { font-size: 15px; }
+  .pill-nav a { padding: 0 9px; }
+}
+
+/* common phones (375-400px): tighter nav so logo + four items fit without scrolling */
+@media (max-width: 400px) {
+  .pill-nav { padding: 4px; font-size: 14px; }
+  .pill-nav a { padding: 0 7px; }
 }
 
 /* smallest phones: keep the nav on one line */
@@ -1032,12 +1070,12 @@ img { display: block; max-width: 100%; }
 /* ── Reduced motion: no lifts, flips, pops, turns or fades ── */
 
 @media (prefers-reduced-motion: reduce) {
-  .lift, .cat-frame, .cat-frame .cat-peek, .btn-strong, .btn-ink, .pill, .card-btn, .detail-links a, .pager-link,
+  .lift, .site-logo, .cat-frame, .cat-frame .cat-peek, .btn-strong, .btn-ink, .pill, .card-btn, .detail-links a, .pager-link,
   .back-link, .photo-top, .photo-flip, .tab { transition: none; }
   .lift:hover, .lift:active { transform: rotate(var(--r, 0deg)); }
   .cat-wrap > .card:hover + .cat-frame { transform: rotate(var(--cat-r)); }
   .cat-frame .cat-peek:hover, .cat-frame .cat-peek:active { transform: none; }
-  .btn-strong:active, .btn-ink:hover, .btn-ink:active, .pill:active, .back-link:active,
+  .site-logo:hover, .site-logo:active, .btn-strong:active, .btn-ink:hover, .btn-ink:active, .pill:active, .back-link:active,
   .photo-flip:hover, .photo-flip:active { transform: none; }
   .card-btn:hover, .detail-links a:hover, .pager-link:hover,
   .card-btn:active, .detail-links a:active, .pager-link:active { transform: none; }

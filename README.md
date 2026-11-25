@@ -21,6 +21,7 @@ Use a local server rather than opening `index.html` directly, so links like `/re
 | `js/home.js` | About photo flip, sticky notes |
 | `js/cat.js` | Tucks the peeking cat in behind the cards (see below) |
 | `portrait.webp` / `portrait.jpg` | Portrait (600 px WebP with JPEG fallback). `img.jpeg` is the unused 400 KB original |
+| `assets/binder-clip.png` | The binder clip on the name card (a trimmed, display-size copy of `assets/clip.png`) |
 | `assets/cat-peek.jpg` | The black cat on the pinboard (a trimmed drawing; white is removed with `mix-blend-mode: multiply`) |
 | `cat.gif` | The cat in the easter-egg dialog |
 | `design/` | Design-tool exports used as the spec. Ignored by git, so never published |
@@ -29,10 +30,11 @@ Use a local server rather than opening `index.html` directly, so links like `/re
 
 The homepage is one scrolling page: `#top` (with Featured builds), `#experience`, `#work` (Projects), `#about`, `#contact`, `#guestbook`.
 
-- **Project tabs** have shareable addresses: `#work-all` (the default), `#work-inference`, `#work-systems`, `#work-agents`, `#work-ml`. The four area tabs filter one grid of nine cards. Choosing a tab updates the address without adding a browser history entry.
+- **Project tabs** have shareable addresses: `#work-inference` (the default), `#work-systems`, `#work-agents`, `#work-ml`. The tabs filter one grid of nine cards; "All projects" under the grid lists every project. Choosing a tab updates the address without adding a browser history entry.
+- **Logo:** the computer-screen logo at the top left of the header links to the top of the homepage from every page.
 - **All projects:** `#projects`.
 - **Detail pages:** `#project-<name>`, for example `#project-flowride`. Opening one adds a history entry, so the browser's back button works. The page's "← Back" link returns to the tab the visitor came from and puts focus back on that project's card.
-- **Old addresses** redirect: `#skills` → `#work`, `#research` → `#project-moe-inference`.
+- **Old addresses** redirect: `#skills` and `#work-all` → `#work`, `#research` → `#project-moe-inference`.
 
 ## Adding or moving a project
 
@@ -70,11 +72,12 @@ Chrome is tested headless at 1280, 1024, 768, 390 and 320 px. Check these in Saf
 
 - [ ] The header stays at the top and blurs what scrolls under it (Safari uses `-webkit-backdrop-filter`)
 - [ ] Scrolling highlights Experience, Projects, About and Contact in turn
-- [ ] Project tabs filter the grid (All shows nine), and the address changes to `#work-…`
+- [ ] Project tabs filter the grid, and the address changes to `#work-…`
+- [ ] The logo goes to the top of the homepage, including from a project page
 - [ ] Arrow keys move between tabs, and the focus ring shows inside the tab
 - [ ] Open a project, press "← Back" and the browser back button: both return to the card
 - [ ] The photo flip animates, and stops with Reduce motion on
 - [ ] Cursor dot follows the mouse and grows over links, and is absent on an iPhone
 - [ ] The cat peeks out between the name card and the polaroid with no white box around it (`mix-blend-mode`), and on narrow windows over the education card
 - [ ] The cat opens the dialog; Esc closes it and focus returns to the cat
-- [ ] On a phone: no sideways scrolling, and the header (nav only; Résumé is in the status card) fits on one line
+- [ ] On a phone: no sideways scrolling, and the header (logo + nav; Résumé is in the status card) fits on one line. On a 320px phone the nav scrolls sideways inside its pill

@@ -18,6 +18,14 @@
 
 <header class="site-header" id="siteHeader">
   <div class="site-header-inner">
+    <a href="#top" class="site-logo" aria-label="Home">
+      <svg viewBox="0 0 36 32" width="38" height="34" aria-hidden="true" focusable="false">
+        <rect x="3" y="3" width="30" height="20" rx="3" style="fill: var(--c1)" stroke="#1d1d1b" stroke-width="2.4"/>
+        <path d="M9 10 L12.5 13 L9 16" fill="none" stroke="#1d1d1b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M15 16.5 H21" stroke="#1d1d1b" stroke-width="2" stroke-linecap="round"/>
+        <path d="M18 23 V27.5 M11.5 28.5 H24.5" stroke="#1d1d1b" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </a>
     <nav class="pill-nav" aria-label="Main">
       <a href="#experience" data-nav="experience">Experience</a>
       <a href="#work" data-nav="work">Projects</a>
@@ -50,11 +58,7 @@
 
       <div class="card card-intro lift">
         <!-- binder clip (decorative) -->
-        <svg class="binder-clip" aria-hidden="true" focusable="false" viewBox="0 0 56 56" width="56" height="56">
-          <path d="M18 30 V8 Q18 3 23 3 H33 Q38 3 38 8 V30" fill="none" stroke="#9a9a96" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M6 28 H50 L45 54 H11 Z" fill="#1d1d1b"/>
-          <path d="M9 31 H47" stroke="#4a4a47" stroke-width="1.5"/>
-        </svg>
+        <img class="binder-clip" src="assets/binder-clip.png" alt="" aria-hidden="true" width="64" height="71">
         <div class="intro-top">
           <p class="kicker">hi, i’m</p>
           <h1>Ananya</h1>
@@ -195,18 +199,17 @@
     </ol>
   </section>
 
-  <!-- ── Projects (the tabs filter one grid) ── -->
+  <!-- ── Projects (the tabs filter one grid; "All projects" below lists everything) ── -->
   <section id="work" class="home-section work">
     <h2 class="section-title">Projects</h2>
     <div class="tabs">
       <div role="tablist" aria-label="Project areas" class="tablist">
-        <button type="button" role="tab" class="tab tab-all" id="tab-all" data-area="all" aria-controls="work-panel" aria-selected="true" tabindex="0">All</button>
-        <button type="button" role="tab" class="tab tab-inference" id="tab-inference" data-area="inference" aria-controls="work-panel" aria-selected="false" tabindex="-1">Inference</button>
+        <button type="button" role="tab" class="tab tab-inference" id="tab-inference" data-area="inference" aria-controls="work-panel" aria-selected="true" tabindex="0">Inference</button>
         <button type="button" role="tab" class="tab tab-systems" id="tab-systems" data-area="systems" aria-controls="work-panel" aria-selected="false" tabindex="-1">Systems</button>
         <button type="button" role="tab" class="tab tab-agents" id="tab-agents" data-area="agents" aria-controls="work-panel" aria-selected="false" tabindex="-1">Agents + retrieval</button>
         <button type="button" role="tab" class="tab tab-ml" id="tab-ml" data-area="ml" aria-controls="work-panel" aria-selected="false" tabindex="-1">Applied ML</button>
       </div>
-      <div role="tabpanel" class="tabpanel panel-all" id="work-panel" aria-labelledby="tab-all">
+      <div role="tabpanel" class="tabpanel panel-inference" id="work-panel" aria-labelledby="tab-inference">
         <div class="work-grid">
           <article class="work-card" data-area="inference">
             <div class="work-card-meta"><span class="work-card-num">No. 01</span><span>Paper · 2026</span></div>

@@ -1,6 +1,6 @@
 // ── Routing ──
 // The homepage is one scrolling page: #top, #experience, #work, #about, #contact, #guestbook.
-// Each project tab has its own address (#work-all, #work-inference, #work-systems, #work-agents, #work-ml).
+// Each project tab has its own address (#work-inference, #work-systems, #work-agents, #work-ml).
 // "All projects" (#projects) and the project detail pages (#project-*) are separate views,
 // shown one at a time in place of the homepage. Opening a view adds a history entry, so the
 // browser's back button returns to where the visitor was.
@@ -13,9 +13,9 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const HOME_SECTIONS = ['top', 'experience', 'work', 'about', 'contact', 'guestbook'];
 const SPY_SECTIONS = ['experience', 'work', 'about', 'contact'];  // sections with a nav item
-const AREAS = tabs.map(t => t.dataset.area);               // all, inference, systems, agents, ml
+const AREAS = tabs.map(t => t.dataset.area);               // inference, systems, agents, ml
 // old addresses that no longer exist
-const REDIRECTS = { home: 'top', skills: 'work', research: 'project-moe-inference' };
+const REDIRECTS = { home: 'top', skills: 'work', 'work-all': 'work', research: 'project-moe-inference' };
 const SITE_TITLE = 'Ananya Hegde';
 
 let lastCard = null;  // the project link a detail view was opened from
@@ -47,14 +47,32 @@ measureHeader();
 if ('ResizeObserver' in window) new ResizeObserver(measureHeader).observe(header);
 else window.addEventListener('resize', measureHeader);
 
+// On the narrowest phones the nav pill scrolls sideways; mark when it overflows (for the edge
+// fade) and keep the current item in view.
+const navPill = document.querySelector('.pill-nav');
+function checkNavOverflow() {
+  const over = navPill.scrollWidth > navPill.clientWidth + 1;
+  navPill.classList.toggle('is-overflowing', over);
+  navPill.classList.toggle('at-end', over && navPill.scrollLeft + navPill.clientWidth >= navPill.scrollWidth - 2);
+}
+navPill.addEventListener('scroll', checkNavOverflow, { passive: true });
+if ('ResizeObserver' in window) new ResizeObserver(checkNavOverflow).observe(navPill);
+else window.addEventListener('resize', checkNavOverflow);
+checkNavOverflow();
+
 function setNavCurrent(id, value) {
   navLinks.forEach(a => {
-    if (a.dataset.nav === id) a.setAttribute('aria-current', value);
-    else a.removeAttribute('aria-current');
+    if (a.dataset.nav === id) {
+      a.setAttribute('aria-current', value);
+      if (navPill.scrollWidth > navPill.clientWidth + 1) {
+        const left = a.offsetLeft - (navPill.clientWidth - a.offsetWidth) / 2;
+        navPill.scrollTo({ left: Math.max(0, left), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      }
+    } else a.removeAttribute('aria-current');
   });
 }
 
-// ── Project tabs: "All" plus four areas, filtering one grid ──
+// ── Project tabs: four areas filtering one grid ("All projects" below the grid lists everything) ──
 
 const workPanel = document.getElementById('work-panel');
 const workCards = Array.from(workPanel.querySelectorAll('.work-card'));
@@ -72,7 +90,7 @@ function selectTab(area, { focus = false, updateUrl = false } = {}) {
   workPanel.setAttribute('aria-labelledby', tab.id);
   let n = 0;
   workCards.forEach(card => {
-    const show = area === 'all' || card.dataset.area === area;
+    const show = card.dataset.area === area;
     card.hidden = !show;
     if (show) card.querySelector('.work-card-num').textContent = 'No. ' + String(++n).padStart(2, '0');
   });
