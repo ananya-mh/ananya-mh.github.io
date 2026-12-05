@@ -1,37 +1,24 @@
-// Homepage interactions: About photo stack and sticky notes.
+// Homepage interactions: About polaroid stack, click-to-copy email address and sticky notes.
 // Uses announce() from js/main.js, which loads first.
 
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // ── About photo stack: "Flip" cycles the three slots ──
-  const photoTop = document.getElementById('photoTop');
-  const flipBtn = document.getElementById('photoFlip');
-  if (photoTop && flipBtn) {
-    const slots = Array.from(photoTop.querySelectorAll('.photo-slot'));
-    const caption = document.getElementById('photoCaption');
-    const count = document.getElementById('photoCount');
-    const ROTATIONS = [-1.5, 1.5, -0.5];  // per slot, from the design
-    let shown = 0;
-
-    const show = n => {
-      slots.forEach((slot, k) => { slot.hidden = k !== n; });
-      caption.textContent = slots[n].dataset.caption;
-      photoTop.style.setProperty('--r', ROTATIONS[n % ROTATIONS.length] + 'deg');
-      count.textContent = (n + 1) + ' / ' + slots.length + ' · click to flip →';
+  // ── About polaroid stack: each click moves the top card to the bottom ──
+  // The cards ease into their new places through the CSS transform transition (off with reduced motion).
+  const stack = document.getElementById('aboutStack');
+  const stackCount = document.getElementById('stackCount');
+  if (stack && stackCount) {
+    const cards = Array.from(stack.querySelectorAll('.stack-card'));
+    let top = 0;
+    const render = () => {
+      cards.forEach((card, i) => { card.dataset.pos = String((i - top + cards.length) % cards.length); });
+      const caption = cards[top].querySelector('.stack-caption').textContent.trim();
+      stack.setAttribute('aria-label', 'Photo ' + (top + 1) + ' of ' + cards.length + ': ' + caption + '. Show the next photo.');
+      stackCount.textContent = (top + 1) + ' / ' + cards.length + ' · click to flip';
     };
-
-    photoTop.addEventListener('animationend', () => photoTop.classList.remove('is-turning'));
-    flipBtn.addEventListener('click', () => {
-      shown = (shown + 1) % slots.length;
-      if (reduceMotion.matches) { show(shown); return; }
-      // turn the photo edge-on, swap it at the midpoint (200ms total)
-      photoTop.classList.remove('is-turning');
-      void photoTop.offsetWidth;
-      photoTop.classList.add('is-turning');
-      const target = shown;
-      setTimeout(() => show(target), 100);
-    });
+    stack.addEventListener('click', () => { top = (top + 1) % cards.length; render(); });
+    render();
   }
 
   // ── Email address: click to copy ──

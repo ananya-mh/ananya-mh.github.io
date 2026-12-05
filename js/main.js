@@ -1,6 +1,7 @@
 // ── Routing ──
 // The homepage is one scrolling page: #top, #experience, #work, #about, #contact, #guestbook.
-// Each project tab has its own address (#work-inference, #work-systems, #work-agents, #work-ml).
+// Each project tab has its own address (#work-ai-infrastructure, #work-backend-systems,
+// #work-agents-rag, #work-applied-ml).
 // "All projects" (#projects) and the project detail pages (#project-*) are separate views,
 // shown one at a time in place of the homepage. Opening a view adds a history entry, so the
 // browser's back button returns to where the visitor was.
@@ -12,10 +13,15 @@ const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const HOME_SECTIONS = ['top', 'experience', 'work', 'about', 'contact', 'guestbook'];
-const SPY_SECTIONS = ['experience', 'work', 'about', 'contact'];  // sections with a nav item
-const AREAS = tabs.map(t => t.dataset.area);               // inference, systems, agents, ml
+const SPY_SECTIONS = ['about', 'work', 'experience', 'contact'];  // sections with a nav item
+const AREAS = tabs.map(t => t.dataset.area);  // ai-infrastructure, backend-systems, agents-rag, applied-ml
 // old addresses that no longer exist
-const REDIRECTS = { home: 'top', skills: 'work', 'work-all': 'work', research: 'project-moe-inference' };
+const REDIRECTS = {
+  home: 'top', skills: 'work', 'work-all': 'work', research: 'project-moe-inference',
+  // the tabs before they were renamed
+  'work-inference': 'work-ai-infrastructure', 'work-systems': 'work-backend-systems',
+  'work-agents': 'work-agents-rag', 'work-ml': 'work-applied-ml',
+};
 const SITE_TITLE = 'Ananya Hegde';
 
 let lastCard = null;  // the project link a detail view was opened from
@@ -72,10 +78,46 @@ function setNavCurrent(id, value) {
   });
 }
 
-// ── Project tabs: four areas filtering one grid ("All projects" below the grid lists everything) ──
+// ── Project tabs: four filters over one list of cards ──
+// Each card lists its tabs in data-tags (e.g. "ai-infrastructure backend-systems"); a tab shows the
+// cards carrying its tag, in the list's order. The first tag is the card's home tab (breadcrumbs, Back).
+// "All projects" below the grid lists everything, including projects in no tab.
 
 const workPanel = document.getElementById('work-panel');
 const workCards = Array.from(workPanel.querySelectorAll('.work-card'));
+const tagsOf = card => (card ? card.dataset.tags || '' : '').split(/\s+/).filter(Boolean);
+const cardFor = key => workCards.find(c => c.dataset.project === key);
+
+function showCards(area) {
+  let n = 0;
+  workCards.forEach(card => {
+    const show = tagsOf(card).includes(area);
+    card.hidden = !show;
+    if (show) card.querySelector('.work-card-num').textContent = 'No. ' + String(++n).padStart(2, '0');
+  });
+}
+
+// Cards and board keep one size across tabs: every card takes the height of the tallest card,
+// then the board takes the height of its tallest tab, both at the current width.
+// Each tab's cards are laid out in turn and measured within one frame, so nothing flickers.
+function sizeBoard() {
+  const current = currentTab().dataset.area;
+  workPanel.style.minHeight = '';
+  workCards.forEach(card => { card.style.minHeight = ''; });
+  let tallestCard = 0;
+  AREAS.forEach(area => {
+    showCards(area);
+    workCards.forEach(card => { if (!card.hidden) tallestCard = Math.max(tallestCard, card.offsetHeight); });
+  });
+  workCards.forEach(card => { card.style.minHeight = tallestCard + 'px'; });
+  let tallest = 0;
+  AREAS.forEach(area => {
+    showCards(area);
+    tallest = Math.max(tallest, workPanel.offsetHeight);
+  });
+  showCards(current);
+  workPanel.style.minHeight = tallest + 'px';
+}
 
 function selectTab(area, { focus = false, updateUrl = false } = {}) {
   const tab = tabs.find(t => t.dataset.area === area);
@@ -88,12 +130,7 @@ function selectTab(area, { focus = false, updateUrl = false } = {}) {
   // the panel takes the tab's colour; cards outside the area are hidden and the rest renumbered
   AREAS.forEach(a => workPanel.classList.toggle('panel-' + a, a === area));
   workPanel.setAttribute('aria-labelledby', tab.id);
-  let n = 0;
-  workCards.forEach(card => {
-    const show = card.dataset.area === area;
-    card.hidden = !show;
-    if (show) card.querySelector('.work-card-num').textContent = 'No. ' + String(++n).padStart(2, '0');
-  });
+  showCards(area);
   if (focus) tab.focus();
   // shareable address, without adding history entries
   if (updateUrl && !homeView.hidden) history.replaceState({ y: null }, '', '#work-' + area);
@@ -120,10 +157,34 @@ document.querySelector('[role="tablist"]').addEventListener('keydown', e => {
 
 selectTab(currentTab().dataset.area);
 
-// ── Breadcrumbs and previous/next, built from the "All projects" list order ──
+// re-measure when the board's width changes (window resize, zoom) and once the web fonts are in
+{
+  let lastWidth = 0;
+  const onResize = () => {
+    const w = workPanel.clientWidth;
+    if (!w || w === lastWidth) return;
+    lastWidth = w;
+    sizeBoard();
+  };
+  if ('ResizeObserver' in window) new ResizeObserver(onResize).observe(workPanel);
+  else window.addEventListener('resize', onResize);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { lastWidth = 0; onResize(); });
+}
+
+// ── All projects labels and breadcrumbs, from each project's card tags ──
+// A project with no card (or no tags) is in no tab: its area is "more" and its breadcrumb is "All projects".
 
 const AREA_LABELS = Object.fromEntries(tabs.map(t => [t.dataset.area, t.textContent.trim()]));
-const projectOrder = Array.from(document.querySelectorAll('#projects .all-item'))
+AREA_LABELS.more = 'More';
+const allItems = Array.from(document.querySelectorAll('#projects .all-item'));
+allItems.forEach(li => {
+  const tags = tagsOf(cardFor(li.dataset.project));
+  li.dataset.tags = tags.join(' ');
+  li.dataset.area = tags[0] || 'more';
+  const label = li.querySelector('.all-area');
+  if (label) label.textContent = AREA_LABELS[li.dataset.area];
+});
+const projectOrder = allItems
   .map(li => {
     const link = li.querySelector('h3 a[href^="#project-"]');
     return link && document.getElementById(link.getAttribute('href').slice(1))
@@ -140,7 +201,7 @@ function el(tag, attrs = {}, text) {
   return node;
 }
 
-projectOrder.forEach((entry, i) => {
+projectOrder.forEach(entry => {
   const view = document.getElementById(entry.id);
   const heading = view.querySelector('h2');
   const title = heading ? heading.textContent.trim() : entry.title;
@@ -156,18 +217,26 @@ projectOrder.forEach((entry, i) => {
     ol.append(work, area, here);
     crumbs.append(ol);
   }
-
-  const pager = view.querySelector('[data-pager]');
-  if (pager) {
-    const link = (p, dir, cls) => {
-      const a = el('a', { href: '#' + p.id, class: 'pager-link ' + cls });
-      a.append(el('span', { class: 'pager-dir' }, dir), el('span', { class: 'pager-title' }, p.title));
-      return a;
-    };
-    if (projectOrder[i - 1]) pager.append(link(projectOrder[i - 1], '← Previous project', 'pager-prev'));
-    if (projectOrder[i + 1]) pager.append(link(projectOrder[i + 1], 'Next project →', 'pager-next'));
-  }
 });
+
+// ── All projects: filter the list by area ──
+// The pressed chip is a toggle group (aria-pressed). The result is announced to screen readers only.
+{
+  const chips = Array.from(document.querySelectorAll('.filter-chip'));
+  const applyFilter = (area, speak) => {
+    let shown = 0;
+    allItems.forEach(li => {
+      const tags = li.dataset.tags ? li.dataset.tags.split(' ') : [];
+      const match = area === 'all' || (area === 'more' ? tags.length === 0 : tags.includes(area));
+      li.hidden = !match;
+      if (match) shown++;
+    });
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.filter === area)));
+    if (speak) announce('Showing ' + shown + (shown === 1 ? ' project.' : ' projects.'));
+  };
+  chips.forEach(c => c.addEventListener('click', () => applyFilter(c.dataset.filter, true)));
+  if (chips.length) applyFilter('all');
+}
 
 // ── Router ──
 
@@ -274,7 +343,7 @@ document.addEventListener('click', e => {
   e.preventDefault();
 
   if (a.classList.contains('back-link')) { goBack(); return; }
-  if (href.startsWith('#project-') && a.closest('#work, #projects, .featured')) lastCard = a;
+  if (href.startsWith('#project-') && a.closest('#work, #projects')) lastCard = a;
   go(href);
 });
 
@@ -359,6 +428,21 @@ catPopup.addEventListener('keydown', e => {
   const first = items[0], last = items[items.length - 1];
   if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
+// ── Project cards: a click anywhere on a card opens its Details page ──
+// Keyboard and screen-reader users keep the card's own Details link; this only widens the mouse/touch target.
+// Clicks on the card's links, and clicks that end a text selection, are left alone.
+document.querySelectorAll('.work-card, .all-item').forEach(card => {
+  const details = card.querySelector('a[href^="#project-"]');
+  if (!details) return;  // no Details page (Code link only): card stays as it is
+  card.classList.add('card-clickable');
+  card.addEventListener('click', e => {
+    if (e.button !== 0 || e.target.closest('a, button')) return;
+    if (String(window.getSelection())) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey) { window.open(details.href, '_blank', 'noopener'); return; }
+    details.click();
+  });
 });
 
 // ── Cursor dot: mouse pointers only, off with reduced motion ──

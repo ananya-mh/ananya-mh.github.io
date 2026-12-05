@@ -27,9 +27,9 @@
       </svg>
     </a>
     <nav class="pill-nav" aria-label="Main">
-      <a href="#experience" data-nav="experience">Experience</a>
-      <a href="#work" data-nav="work">Projects</a>
       <a href="#about" data-nav="about">About</a>
+      <a href="#work" data-nav="work">Projects</a>
+      <a href="#experience" data-nav="experience">Experience</a>
       <a href="#contact" data-nav="contact">Contact</a>
     </nav>
     <!-- TODO(resume): add resume.pdf to the repo root. Every Resume link points to /resume.pdf. -->
@@ -52,7 +52,6 @@
         <div><p class="role">Software Engineer Intern</p><p class="org">@ CSIR National Aerospace Labs</p></div>
         <div class="card-links">
           <a href="#about">About me →</a>
-          <a href="/resume.pdf" target="_blank" rel="noopener">Resume ↗<span class="vh"> (PDF, opens in a new tab)</span></a>
         </div>
       </div>
 
@@ -60,7 +59,6 @@
         <!-- binder clip (decorative) -->
         <img class="binder-clip" src="assets/binder-clip.png" alt="" aria-hidden="true" width="64" height="71">
         <div class="intro-top">
-          <p class="kicker">hi, i’m</p>
           <h1>Ananya</h1>
           <p class="intro-title">Backend &amp; AI Infrastructure Engineer</p>
         </div>
@@ -97,7 +95,7 @@
           <ul class="chips">
             <li>distributed systems</li>
             <li>LLM inference</li>
-            <li>agents + retrieval</li>
+            <li>agentic workflows</li>
             <li>on-device ML</li>
           </ul>
         </div>
@@ -108,60 +106,174 @@
     <button type="button" class="cat-peek" id="catTrigger" aria-haspopup="dialog" aria-controls="catPopup" aria-label="get a cat">
       <img src="assets/cat-peek.jpg" alt="" width="76" height="96">
     </button>
+  </section>
 
-    <!-- featured builds -->
-    <div class="featured">
-      <div class="featured-head">
-        <h2 class="mono-label">Featured builds</h2>
-        <a href="#work" class="featured-all">All projects ↓</a>
+  <!-- ── About: full-width lines above and below; polaroid stack + text, centred ── -->
+  <section id="about" class="about-band" aria-labelledby="aboutTitle">
+    <div class="about-inner">
+      <!-- heading across both columns; below it the text and the (sticky) polaroid stack start on the same line -->
+      <h2 class="section-title about-title" id="aboutTitle">About</h2>
+
+      <!-- the whole stack is one button: each click moves the top polaroid to the bottom (js/home.js).
+           Photos are 600x720 crops of the originals in assets/ (assets/about/*.webp with .jpg fallback) -->
+      <div class="about-stack-wrap">
+        <button type="button" class="about-stack" id="aboutStack" aria-label="Photo 1 of 4: Boston. Show the next photo.">
+          <span class="stack-card" data-pos="1" aria-hidden="true">
+            <span class="stack-photo"><picture><source srcset="assets/about/graduation.webp" type="image/webp"><img src="assets/about/graduation.jpg" alt="" width="600" height="720" loading="lazy" decoding="async"></picture></span>
+            <span class="stack-caption">Graduation!</span>
+          </span>
+          <span class="stack-card" data-pos="2" aria-hidden="true">
+            <span class="stack-photo"><picture><source srcset="assets/about/amd.webp" type="image/webp"><img src="assets/about/amd.jpg" alt="" width="600" height="720" loading="lazy" decoding="async"></picture></span>
+            <span class="stack-caption">AMD Advancing AI - San Francisco</span>
+          </span>
+          <span class="stack-card" data-pos="0" aria-hidden="true">
+            <span class="stack-photo"><picture><source srcset="assets/about/boston.webp" type="image/webp"><img src="assets/about/boston.jpg" alt="" width="600" height="720" loading="lazy" decoding="async"></picture></span>
+            <span class="stack-caption">Boston</span>
+          </span>
+          <span class="stack-card" data-pos="3" aria-hidden="true">
+            <span class="stack-photo"><picture><source srcset="assets/about/new-hampshire.webp" type="image/webp"><img src="assets/about/new-hampshire.jpg" alt="" width="600" height="720" loading="lazy" decoding="async"></picture></span>
+            <span class="stack-caption">New Hampshire</span>
+          </span>
+        </button>
+        <p class="stack-count" id="stackCount" aria-live="polite">1 / 4 · click to flip</p>
       </div>
-      <div class="featured-grid">
-        <article class="feature-card">
-          <p class="feature-kind">Research · IEEE SIEDS 2026</p>
-          <h3>MoE inference research</h3>
-          <p class="feature-desc">Tensor, expert and hybrid parallelism, plus activation-aware quantization, for Mixture-of-Experts inference on A100 GPUs.</p>
-          <p class="feature-stack">PyTorch · vLLM · A100s</p>
-          <div class="work-card-links">
-            <a href="#project-moe-inference" class="card-btn card-btn-strong">Details<span class="vh">: MoE inference research</span> →</a>
-            <a href="https://github.com/ananya-mh/optimizing-moe-inference" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: MoE inference research</span> ↗</a>
-            <a href="https://ieeexplore.ieee.org/document/11540265" class="card-btn" target="_blank" rel="noopener">Paper<span class="vh">: MoE inference research</span> ↗</a>
-          </div>
-        </article>
-        <article class="feature-card">
-          <p class="feature-kind">Go · 2026</p>
-          <h3>Multi-tenant batch inference API</h3>
-          <p class="feature-desc">Batch LLM job service with crash recovery, no lost or duplicate results, and per-tenant fair scheduling.</p>
-          <p class="feature-stack">Go · PostgreSQL · Docker · Prometheus</p>
-          <div class="work-card-links">
-            <a href="https://github.com/ananya-mh/batch-inference" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: Multi-tenant batch inference API</span> ↗</a>
-          </div>
-        </article>
-        <article class="feature-card">
-          <p class="feature-kind">Video agent · 2026</p>
-          <h3>Longtail</h3>
-          <p class="feature-desc">Search agent for rare safety edge cases across 2,352 video clips, with export of training-ready datasets.</p>
-          <p class="feature-stack">FastAPI · Kubernetes · YOLO11</p>
-          <div class="work-card-links">
-            <a href="https://github.com/ananya-mh/Longtail" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: Longtail</span> ↗</a>
-          </div>
-        </article>
-        <article class="feature-card">
-          <p class="feature-kind">Multi-agent RAG · 2026</p>
-          <h3>RegAI</h3>
-          <p class="feature-desc">Compliance gap analysis of uploaded policies against GDPR, SOC 2 or HIPAA, with each finding cited to its source clause.</p>
-          <p class="feature-stack">LangGraph · MCP · GCP</p>
-          <div class="work-card-links">
-            <a href="#project-regai" class="card-btn card-btn-strong">Details<span class="vh">: RegAI</span> →</a>
-            <a href="https://github.com/ananya-mh/RegAI" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: RegAI</span> ↗</a>
-          </div>
-        </article>
+
+      <div class="about-text">
+      <p> Hi!</p>
+      <p> I’m Ananya. I'm a software engineer and I love building systems that work reliably behind the scenes. I also enjoy solving real-world problems and I'm always looking for opportunities to contribute to solving them.</p>
+      <p>Right now I’m exploring how to make AI models run faster and more efficiently, experimenting with autonomous agents, and figuring out how to build them into applications in useful ways.</p>
+      <p>Outside of tech, I enjoy reading, films, and exploring cafes. I'm always open to chatting about tech, collaborations, or just connecting about anything!</p>
+   </div>
+    </div>
+  </section>
+
+  <!-- ── Projects: one list of cards; each card's data-tags says which tabs show it (first tag = its breadcrumb). "All projects" lists everything ── -->
+  <section id="work" class="home-section work">
+    <h2 class="section-title">Projects</h2>
+    <div class="tabs">
+      <div role="tablist" aria-label="Project areas" class="tablist">
+        <button type="button" role="tab" class="tab tab-ai-infrastructure" id="tab-ai-infrastructure" data-area="ai-infrastructure" aria-controls="work-panel" aria-selected="true" tabindex="0">AI infrastructure</button>
+        <button type="button" role="tab" class="tab tab-backend-systems" id="tab-backend-systems" data-area="backend-systems" aria-controls="work-panel" aria-selected="false" tabindex="-1">Backend systems</button>
+        <button type="button" role="tab" class="tab tab-agents-rag" id="tab-agents-rag" data-area="agents-rag" aria-controls="work-panel" aria-selected="false" tabindex="-1">Agents &amp; RAG</button>
+        <button type="button" role="tab" class="tab tab-applied-ml" id="tab-applied-ml" data-area="applied-ml" aria-controls="work-panel" aria-selected="false" tabindex="-1">Applied ML</button>
+      </div>
+      <div role="tabpanel" class="tabpanel panel-ai-infrastructure" id="work-panel" aria-labelledby="tab-ai-infrastructure">
+        <div class="work-grid">
+          <article class="work-card" data-project="moe-inference" data-tags="ai-infrastructure">
+            <div class="work-card-meta"><span class="work-card-num">No. 01</span><span>Paper · 2026</span></div>
+            <h3>MoE inference on GPUs</h3>
+            <p class="work-card-outcome">A benchmark study of serving Mixture-of-Experts language models across multiple NVIDIA A100 GPUs, comparing tensor, expert, and hybrid parallelism on Mixtral, Qwen, and OLMoE under different request loads.</p>
+            <p class="work-card-stack">PyTorch · vLLM · A100s</p>
+            <div class="work-card-links">
+                <a href="#project-moe-inference" class="card-btn card-btn-strong">Details<span class="vh">: MoE inference on GPUs</span> →</a>
+                <a href="https://github.com/ananya-mh/optimizing-moe-inference" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: MoE inference on GPUs</span> ↗</a>
+                <a href="https://ieeexplore.ieee.org/document/11540265" class="card-btn" target="_blank" rel="noopener">Paper<span class="vh">: MoE inference on GPUs</span> ↗</a>
+            </div>
+          </article>
+          <article class="work-card" data-project="moe-quantization" data-tags="ai-infrastructure">
+            <div class="work-card-meta"><span class="work-card-num">No. 02</span><span>2026</span></div>
+            <h3>Activation-aware quantization</h3>
+            <p class="work-card-outcome">A compression method for Mixture-of-Experts models that profiles which experts the model uses most, keeps those at 8-bit precision, and stores the rest at 4-bit to cut memory use while preserving accuracy.</p>
+            <p class="work-card-stack">PyTorch · Hugging Face</p>
+            <div class="work-card-links">
+                <a href="#project-moe-quantization" class="card-btn card-btn-strong">Details<span class="vh">: Activation-aware quantization</span> →</a>
+            </div>
+          </article>
+          <article class="work-card" data-project="flowride" data-tags="backend-systems">
+            <div class="work-card-meta"><span class="work-card-num">No. 05</span><span>2025</span></div>
+            <h3>FlowRide</h3>
+            <p class="work-card-outcome">A carpooling platform built as microservices, with route-based rider matching, Stripe payments, geospatial search for nearby rides, and a message queue that handles matching and payments asynchronously.</p>
+            <p class="work-card-stack">Next.js · RabbitMQ · AWS</p>
+            <div class="work-card-links">
+                <a href="#project-flowride" class="card-btn card-btn-strong">Details<span class="vh">: FlowRide</span> →</a>
+                <a href="https://github.com/ananya-mh/FlowRide" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: FlowRide</span> ↗</a>
+            </div>
+          </article>
+          <article class="work-card" data-project="batch-inference" data-tags="ai-infrastructure backend-systems">
+            <div class="work-card-meta"><span class="work-card-num">No. 04</span><span>2026</span></div>
+            <h3>Multi-tenant batch inference API</h3>
+            <p class="work-card-outcome">A Go service with a REST API for running batch LLM jobs for multiple users, backed by PostgreSQL. It recovers from crashes without losing or duplicating results, and a fair scheduler keeps one heavy user from delaying everyone else.</p>
+            <p class="work-card-stack">Go · PostgreSQL · Docker</p>
+            <div class="work-card-links">
+                <a href="https://github.com/ananya-mh/batch-inference" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: Multi-tenant batch inference API</span> ↗</a>
+            </div>
+          </article>
+          <article class="work-card" data-project="regai" data-tags="agents-rag">
+            <div class="work-card-meta"><span class="work-card-num">No. 06</span><span>2026</span></div>
+            <h3>RegAI</h3>
+            <p class="work-card-outcome">Compliance gap analysis of uploaded policies against GDPR, SOC 2 or HIPAA, with each finding cited to its source clause.</p>
+            <p class="work-card-stack">LangGraph · MCP · GCP</p>
+            <div class="work-card-links">
+                <a href="#project-regai" class="card-btn card-btn-strong">Details<span class="vh">: RegAI</span> →</a>
+                <a href="https://github.com/ananya-mh/RegAI" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: RegAI</span> ↗</a>
+            </div>
+          </article>
+          <article class="work-card" data-project="inference-reliability" data-tags="backend-systems">
+            <div class="work-card-meta"><span class="work-card-num">No. 00</span><span>2026</span></div>
+            <h3>AI Inference Reliability Platform</h3>
+            <p class="work-card-outcome">A distributed observability platform for monitoring inference service health and detecting cascading failures in real time.</p>
+            <p class="work-card-stack">Python · Kafka · Kubernetes</p>
+            <div class="work-card-links">
+                <a href="#project-inference-reliability" class="card-btn card-btn-strong">Details<span class="vh">: AI Inference Reliability Platform</span> →</a>
+                <a href="https://github.com/ananya-mh/Inference-Reliability-Platform" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: AI Inference Reliability Platform</span> ↗</a>
+            </div>
+          </article>
+          <article class="work-card" data-project="longtail" data-tags="agents-rag">
+            <div class="work-card-meta"><span class="work-card-num">No. 07</span><span>2026</span></div>
+            <h3>Longtail</h3>
+            <p class="work-card-outcome">Video search agent for rare safety edge cases across 2,352 clips, with export of training-ready clips.</p>
+            <p class="work-card-stack">FastAPI · Kubernetes · YOLO11</p>
+            <div class="work-card-links">
+                <a href="https://github.com/ananya-mh/Longtail" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: Longtail</span> ↗</a>
+            </div>
+          </article>
+          <article class="work-card" data-project="support-agent" data-tags="agents-rag">
+            <div class="work-card-meta"><span class="work-card-num">No. 00</span><span>2026</span></div>
+            <h3>AI Support Agent</h3>
+            <p class="work-card-outcome">A developer tool that answers technical questions using 1,070+ chunks of Firebase documentation.</p>
+            <p class="work-card-stack">Node.js · Gemini API · Pinecone</p>
+            <div class="work-card-links">
+                <a href="#project-support-agent" class="card-btn card-btn-strong">Details<span class="vh">: AI Support Agent</span> →</a>
+                <a href="https://github.com/ananya-mh/developer-support-tool" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: AI Support Agent</span> ↗</a>
+            </div>
+          </article>
+          <article class="work-card" data-project="group-captioning" data-tags="applied-ml">
+            <div class="work-card-meta"><span class="work-card-num">No. 03</span><span>2026</span></div>
+            <h3>Group captioning</h3>
+            <p class="work-card-outcome">In-browser live captioning for group conversations, running on-device with WebGPU. Caption latency under one second.</p>
+            <p class="work-card-stack">TypeScript · WebGPU · Whisper</p>
+            <div class="work-card-links">
+                <a href="#project-group-captioning" class="card-btn card-btn-strong">Details<span class="vh">: Group captioning</span> →</a>
+            </div>
+          </article>
+          <article class="work-card" data-project="sous" data-tags="applied-ml">
+            <div class="work-card-meta"><span class="work-card-num">No. 08</span><span>2026</span></div>
+            <h3>Sous</h3>
+            <p class="work-card-outcome">Meal planner that generates recipes and a combined grocery list from a natural-language request.</p>
+            <p class="work-card-stack">FastAPI · React · BERT</p>
+            <div class="work-card-links">
+                <a href="#project-sous" class="card-btn card-btn-strong">Details<span class="vh">: Sous</span> →</a>
+            </div>
+          </article>
+          <article class="work-card" data-project="rebalance" data-tags="applied-ml">
+            <div class="work-card-meta"><span class="work-card-num">No. 00</span><span>2025</span></div>
+            <h3>Rebalance AI</h3>
+            <p class="work-card-outcome">An ML pipeline that predicts Bluebikes demand across Boston so stations get restocked proactively.</p>
+            <p class="work-card-stack">Python · Airflow · MLflow</p>
+            <div class="work-card-links">
+                <a href="#project-rebalance" class="card-btn card-btn-strong">Details<span class="vh">: Rebalance AI</span> →</a>
+                <a href="https://github.com/ananya-mh/Rebalance-AI" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: Rebalance AI</span> ↗</a>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
+    <p class="all-projects-link"><a href="#projects">All projects →</a></p>
   </section>
 
   <!-- ── Experience ── -->
   <section id="experience" class="home-section experience" aria-labelledby="experienceTitle">
-    <h2 class="mono-label" id="experienceTitle">Experience</h2>
+    <h2 class="section-title" id="experienceTitle">Experience</h2>
     <ol class="jobs">
       <li class="job">
         <div class="job-head">
@@ -193,145 +305,6 @@
     </ol>
   </section>
 
-  <!-- ── Projects (the tabs filter one grid; "All projects" below lists everything) ── -->
-  <section id="work" class="home-section work">
-    <h2 class="section-title">Projects</h2>
-    <div class="tabs">
-      <div role="tablist" aria-label="Project areas" class="tablist">
-        <button type="button" role="tab" class="tab tab-inference" id="tab-inference" data-area="inference" aria-controls="work-panel" aria-selected="true" tabindex="0">Inference</button>
-        <button type="button" role="tab" class="tab tab-systems" id="tab-systems" data-area="systems" aria-controls="work-panel" aria-selected="false" tabindex="-1">Systems</button>
-        <button type="button" role="tab" class="tab tab-agents" id="tab-agents" data-area="agents" aria-controls="work-panel" aria-selected="false" tabindex="-1">Agents + retrieval</button>
-        <button type="button" role="tab" class="tab tab-ml" id="tab-ml" data-area="ml" aria-controls="work-panel" aria-selected="false" tabindex="-1">Applied ML</button>
-      </div>
-      <div role="tabpanel" class="tabpanel panel-inference" id="work-panel" aria-labelledby="tab-inference">
-        <div class="work-grid">
-          <article class="work-card" data-area="inference">
-            <div class="work-card-meta"><span class="work-card-num">No. 01</span><span>Paper · 2026</span></div>
-            <h3>MoE inference on GPUs</h3>
-            <p class="work-card-outcome">Benchmark of tensor, expert and hybrid parallelism for Mixtral-8x7B, Qwen1.5-MoE and OLMoE on A100 GPUs. Request concurrency had a larger effect on throughput than parallelism strategy.</p>
-            <p class="work-card-stack">PyTorch · vLLM · A100s</p>
-            <div class="work-card-links">
-                <a href="#project-moe-inference" class="card-btn card-btn-strong">Details<span class="vh">: MoE inference on GPUs</span> →</a>
-                <a href="https://github.com/ananya-mh/optimizing-moe-inference" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: MoE inference on GPUs</span> ↗</a>
-                <a href="https://ieeexplore.ieee.org/document/11540265" class="card-btn" target="_blank" rel="noopener">Paper<span class="vh">: MoE inference on GPUs</span> ↗</a>
-            </div>
-          </article>
-          <article class="work-card" data-area="inference">
-            <div class="work-card-meta"><span class="work-card-num">No. 02</span><span>2026</span></div>
-            <h3>Activation-aware quantization</h3>
-            <p class="work-card-outcome">Mixed-precision quantization for OLMoE: frequently used experts at INT8, the rest at INT4. Lowered the perplexity cost of INT4 from 0.53 to 0.18.</p>
-            <p class="work-card-stack">PyTorch · Hugging Face</p>
-            <div class="work-card-links">
-                <a href="#project-moe-quantization" class="card-btn card-btn-strong">Details<span class="vh">: Activation-aware quantization</span> →</a>
-            </div>
-          </article>
-          <article class="work-card" data-area="inference">
-            <div class="work-card-meta"><span class="work-card-num">No. 03</span><span>2026</span></div>
-            <h3>Group captioning</h3>
-            <p class="work-card-outcome">In-browser live captioning for group conversations, running on-device with WebGPU. Caption latency under one second.</p>
-            <p class="work-card-stack">TypeScript · WebGPU · Whisper</p>
-            <div class="work-card-links">
-                <a href="#project-group-captioning" class="card-btn card-btn-strong">Details<span class="vh">: Group captioning</span> →</a>
-            </div>
-          </article>
-          <article class="work-card" data-area="systems">
-            <div class="work-card-meta"><span class="work-card-num">No. 04</span><span>2026</span></div>
-            <h3>Fault-tolerant job processing</h3>
-            <p class="work-card-outcome">Multi-tenant batch LLM job service with crash recovery and no lost or duplicate results. Per-tenant fair scheduling; small tenants completed 7× sooner under imbalanced load.</p>
-            <p class="work-card-stack">Go · PostgreSQL · Docker</p>
-            <div class="work-card-links">
-                <a href="https://github.com/ananya-mh/batch-inference" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: Fault-tolerant job processing</span> ↗</a>
-            </div>
-          </article>
-          <article class="work-card" data-area="systems">
-            <div class="work-card-meta"><span class="work-card-num">No. 05</span><span>2025</span></div>
-            <h3>FlowRide</h3>
-            <p class="work-card-outcome">Carpooling platform with route matching, payments and nearby-ride search. Load-tested at 3,000 requests per second.</p>
-            <p class="work-card-stack">Next.js · RabbitMQ · AWS</p>
-            <div class="work-card-links">
-                <a href="#project-flowride" class="card-btn card-btn-strong">Details<span class="vh">: FlowRide</span> →</a>
-                <a href="https://github.com/ananya-mh/FlowRide" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: FlowRide</span> ↗</a>
-            </div>
-          </article>
-          <article class="work-card" data-area="agents">
-            <div class="work-card-meta"><span class="work-card-num">No. 06</span><span>2026</span></div>
-            <h3>RegAI</h3>
-            <p class="work-card-outcome">Compliance gap analysis of uploaded policies against GDPR, SOC 2 or HIPAA, with each finding cited to its source clause.</p>
-            <p class="work-card-stack">LangGraph · MCP · GCP</p>
-            <div class="work-card-links">
-                <a href="#project-regai" class="card-btn card-btn-strong">Details<span class="vh">: RegAI</span> →</a>
-                <a href="https://github.com/ananya-mh/RegAI" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: RegAI</span> ↗</a>
-            </div>
-          </article>
-          <article class="work-card" data-area="agents">
-            <div class="work-card-meta"><span class="work-card-num">No. 07</span><span>2026</span></div>
-            <h3>Longtail</h3>
-            <p class="work-card-outcome">Video search agent for rare safety edge cases across 2,352 clips, with export of training-ready clips.</p>
-            <p class="work-card-stack">FastAPI · Kubernetes · YOLO11</p>
-            <div class="work-card-links">
-                <a href="https://github.com/ananya-mh/Longtail" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: Longtail</span> ↗</a>
-            </div>
-          </article>
-          <article class="work-card" data-area="ml">
-            <div class="work-card-meta"><span class="work-card-num">No. 08</span><span>2026</span></div>
-            <h3>Sous</h3>
-            <p class="work-card-outcome">Meal planner that generates recipes and a combined grocery list from a natural-language request.</p>
-            <p class="work-card-stack">FastAPI · React · BERT</p>
-            <div class="work-card-links">
-                <a href="#project-sous" class="card-btn card-btn-strong">Details<span class="vh">: Sous</span> →</a>
-            </div>
-          </article>
-          <article class="work-card" data-area="ml">
-            <div class="work-card-meta"><span class="work-card-num">No. 09</span><span>2025</span></div>
-            <h3>NYT Strands solver</h3>
-            <p class="work-card-outcome">Solver for the NYT Strands puzzle using word search, theme ranking and constraint satisfaction.</p>
-            <p class="work-card-stack">Python · SBERT · constraint solving</p>
-            <div class="work-card-links">
-                <a href="#project-nyt" class="card-btn card-btn-strong">Details<span class="vh">: NYT Strands solver</span> →</a>
-                <a href="https://github.com/ananya-mh/AI-Strands-Solver" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: NYT Strands solver</span> ↗</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-    <p class="all-projects-link"><a href="#projects">All projects (14) →</a></p>
-  </section>
-
-  <!-- ── About ── -->
-  <section id="about" class="home-section about">
-    <div class="about-text">
-      <h2 class="section-title">About</h2>
-      <p class="about-body">M.S. in Computer Science, Northeastern University, 2026.</p>
-      <dl class="about-facts">
-        <div><dt>my focus</dt><dd>LLM inference and backend systems</dd></div>
-        <div><dt>published</dt><dd>A paper on serving Mixture-of-Experts models, IEEE SIEDS 2026</dd></div>
-        <div><dt>right now</dt><dd>A new-grad software or AI engineering role</dd></div>
-      </dl>
-    </div>
-    <div class="about-photos">
-      <div class="photo-stack">
-        <div class="photo-under photo-under-1" aria-hidden="true"></div>
-        <div class="photo-under photo-under-2" aria-hidden="true"></div>
-        <figure class="photo-top" id="photoTop">
-          <div class="photo-frame">
-            <!-- slot 1: real portrait. Slots 2 and 3 are placeholders. TODO(photos): add photos to replace them; TODO(caption): slot 3 caption -->
-            <div class="photo-slot" data-caption="Boston">
-              <picture>
-                <source srcset="portrait.webp" type="image/webp">
-                <img src="portrait.jpg" alt="Ananya in Boston" width="600" height="600" loading="lazy">
-              </picture>
-            </div>
-            <div class="photo-slot photo-placeholder" data-caption="IEEE SIEDS 2026" role="img" aria-label="Placeholder for a photo from the conference" hidden>[ photo from the conference ]</div>
-            <div class="photo-slot photo-placeholder" data-caption="[ caption ]" role="img" aria-label="Placeholder for a photo of the cat" hidden>[ photo of the cat ]</div>
-            <button type="button" class="photo-flip" id="photoFlip" aria-label="Show the next photo" aria-controls="photoTop">Flip</button>
-          </div>
-          <figcaption id="photoCaption">Boston</figcaption>
-        </figure>
-      </div>
-      <p class="photo-count" id="photoCount" aria-live="polite">1 / 3 · click to flip →</p>
-    </div>
-  </section>
-
   <!-- ── Contact ── -->
   <section id="contact" class="home-section contact">
     <h2 class="section-title">Contact</h2>
@@ -345,8 +318,8 @@
   <!-- ── Guestbook: notes live only in memory and are cleared on reload ── -->
   <section id="guestbook" class="guestbook" aria-labelledby="guestbookTitle">
     <div class="guestbook-inner">
-      <h2 class="section-title" id="guestbookTitle">Leave a note on the board</h2>
-      <p class="guestbook-sub">Notes disappear when you reload the page.</p>
+      <h2 class="vh" id="guestbookTitle">Guestbook</h2>
+      <p class="guestbook-sub">Leave a note on the board. Notes disappear when you reload the page.</p>
       <button type="button" class="pill pill-white note-toggle" id="noteToggle" aria-expanded="false" aria-controls="noteForm">+ add a sticky note</button>
       <form class="note-form" id="noteForm" hidden>
         <label for="note-input">your note</label>
@@ -366,76 +339,84 @@
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#work">Projects</a></li><li aria-current="page">All projects</li></ol></nav>
     <h2 class="detail-title">All projects</h2>
     <p class="detail-intro">Every project on this site, in the same order as the project tabs.</p>
+    <div class="all-filter" role="group" aria-label="Filter projects by area">
+      <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter-chip" data-filter="ai-infrastructure" aria-pressed="false">AI infrastructure</button>
+      <button type="button" class="filter-chip" data-filter="backend-systems" aria-pressed="false">Backend systems</button>
+      <button type="button" class="filter-chip" data-filter="agents-rag" aria-pressed="false">Agents &amp; RAG</button>
+      <button type="button" class="filter-chip" data-filter="applied-ml" aria-pressed="false">Applied ML</button>
+      <button type="button" class="filter-chip" data-filter="more" aria-pressed="false">More</button>
+    </div>
     <ol class="all-list">
-      <li class="all-item" data-area="inference">
-        <p class="all-meta"><span>Inference</span><span>2026</span></p>
+      <li class="all-item" data-project="moe-inference">
+        <p class="all-meta"><span class="all-area"></span><span>2026</span></p>
         <h3><a href="#project-moe-inference">MoE LLM Inference on Multi-GPU Systems</a></h3>
         <p class="all-desc">Benchmark of tensor, expert and hybrid parallelism for Mixtral-8x7B, Qwen1.5-MoE and OLMoE on A100 GPUs. Request concurrency had a larger effect on throughput than parallelism strategy.</p>
       </li>
-      <li class="all-item" data-area="inference">
-        <p class="all-meta"><span>Inference</span><span>2026</span></p>
+      <li class="all-item" data-project="moe-quantization">
+        <p class="all-meta"><span class="all-area"></span><span>2026</span></p>
         <h3><a href="#project-moe-quantization">Activation-Aware MoE Quantization</a></h3>
         <p class="all-desc">Mixed-precision quantization for OLMoE: frequently used experts at INT8, the rest at INT4. Lowered the perplexity cost of INT4 from 0.53 to 0.18.</p>
       </li>
-      <li class="all-item" data-area="inference">
-        <p class="all-meta"><span>Inference</span><span>2026</span></p>
-        <h3><a href="#project-group-captioning">Group Captioning for Hearing Impaired Users</a></h3>
-        <p class="all-desc">In-browser live captioning for group conversations, running on-device with WebGPU. Caption latency under one second.</p>
+      <li class="all-item" data-project="flowride">
+        <p class="all-meta"><span class="all-area"></span><span>2025</span></p>
+        <h3><a href="#project-flowride">FlowRide</a></h3>
+        <p class="all-desc">Carpooling platform with route matching, payments and nearby-ride search. Load-tested at 3,000 requests per second.</p>
       </li>
-      <li class="all-item" data-area="systems">
-        <p class="all-meta"><span>Systems</span><span>2026</span></p>
+      <li class="all-item" data-project="batch-inference">
+        <p class="all-meta"><span class="all-area"></span><span>2026</span></p>
         <h3>Fault-tolerant job processing</h3>
         <p class="all-desc">Multi-tenant batch LLM job service with crash recovery and no lost or duplicate results. Per-tenant fair scheduling; small tenants completed 7× sooner under imbalanced load.</p>
         <a href="https://github.com/ananya-mh/batch-inference" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: Fault-tolerant job processing</span> ↗</a>
       </li>
-      <li class="all-item" data-area="systems">
-        <p class="all-meta"><span>Systems</span><span>2025</span></p>
-        <h3><a href="#project-flowride">FlowRide</a></h3>
-        <p class="all-desc">Carpooling platform with route matching, payments and nearby-ride search. Load-tested at 3,000 requests per second.</p>
-      </li>
-      <li class="all-item" data-area="agents">
-        <p class="all-meta"><span>Agents + retrieval</span><span>2026</span></p>
+      <li class="all-item" data-project="regai">
+        <p class="all-meta"><span class="all-area"></span><span>2026</span></p>
         <h3><a href="#project-regai">RegAI</a></h3>
         <p class="all-desc">Compliance gap analysis of uploaded policies against GDPR, SOC 2 or HIPAA, with each finding cited to its source clause.</p>
       </li>
-      <li class="all-item" data-area="agents">
-        <p class="all-meta"><span>Agents + retrieval</span><span>2026</span></p>
+      <li class="all-item" data-project="inference-reliability">
+        <p class="all-meta"><span class="all-area"></span><span>2026</span></p>
+        <h3><a href="#project-inference-reliability">AI Inference Reliability Platform</a></h3>
+        <p class="all-desc">A distributed observability platform that monitors inference service health, streams metrics through Kafka, and detects cascading failures across containerized microservices — with LLM-powered root-cause analysis across a service dependency graph</p>
+      </li>
+      <li class="all-item" data-project="longtail">
+        <p class="all-meta"><span class="all-area"></span><span>2026</span></p>
         <h3>Longtail</h3>
         <p class="all-desc">Video search agent for rare safety edge cases across 2,352 clips, with export of training-ready clips.</p>
         <a href="https://github.com/ananya-mh/Longtail" class="card-btn" target="_blank" rel="noopener">Code<span class="vh">: Longtail</span> ↗</a>
       </li>
-      <li class="all-item" data-area="ml">
-        <p class="all-meta"><span>Applied ML</span><span>2026</span></p>
-        <h3><a href="#project-sous">Sous: Meal Planning AI</a></h3>
-        <p class="all-desc">Meal planner that generates recipes and a combined grocery list from a natural-language request.</p>
-      </li>
-      <li class="all-item" data-area="ml">
-        <p class="all-meta"><span>Applied ML</span><span>2025</span></p>
-        <h3><a href="#project-nyt">NYT Strands Solver</a></h3>
-        <p class="all-desc">Solver for the NYT Strands puzzle using word search, theme ranking and constraint satisfaction.</p>
-      </li>
-      <li class="all-item" data-area="more">
-        <p class="all-meta"><span>More</span><span>2026</span></p>
-        <h3><a href="#project-inference-reliability">AI Inference Reliability Platform</a></h3>
-        <p class="all-desc">A distributed observability platform that monitors inference service health, streams metrics through Kafka, and detects cascading failures across containerized microservices — with LLM-powered root-cause analysis across a service dependency graph</p>
-      </li>
-      <li class="all-item" data-area="more">
-        <p class="all-meta"><span>More</span><span>2026</span></p>
+      <li class="all-item" data-project="support-agent">
+        <p class="all-meta"><span class="all-area"></span><span>2026</span></p>
         <h3><a href="#project-support-agent">AI Support Agent</a></h3>
         <p class="all-desc">A developer support tool that answers technical questions by searching through 1,070+ chunks of Firebase documentation — so instead of manually digging through docs, you get a cited answer instantly</p>
       </li>
-      <li class="all-item" data-area="more">
-        <p class="all-meta"><span>More</span><span>2025</span></p>
-        <h3><a href="#project-ehr">EHR Sync Platform</a></h3>
-        <p class="all-desc">Keeps patient health records consistent across multiple hospital systems in real time — so a doctor pulling up a chart always sees the latest information, regardless of which system updated it.</p>
+      <li class="all-item" data-project="group-captioning">
+        <p class="all-meta"><span class="all-area"></span><span>2026</span></p>
+        <h3><a href="#project-group-captioning">Group Captioning for Hearing Impaired Users</a></h3>
+        <p class="all-desc">In-browser live captioning for group conversations, running on-device with WebGPU. Caption latency under one second.</p>
       </li>
-      <li class="all-item" data-area="more">
-        <p class="all-meta"><span>More</span><span>2025</span></p>
+      <li class="all-item" data-project="sous">
+        <p class="all-meta"><span class="all-area"></span><span>2026</span></p>
+        <h3><a href="#project-sous">Sous: Meal Planning AI</a></h3>
+        <p class="all-desc">Meal planner that generates recipes and a combined grocery list from a natural-language request.</p>
+      </li>
+      <li class="all-item" data-project="rebalance">
+        <p class="all-meta"><span class="all-area"></span><span>2025</span></p>
         <h3><a href="#project-rebalance">Rebalance AI</a></h3>
         <p class="all-desc">Predicts where Bluebikes demand will spike across Boston so stations can be restocked before they run out. Runs automatically every month on fresh data without manual intervention.</p>
       </li>
-      <li class="all-item" data-area="more">
-        <p class="all-meta"><span>More</span><span>2024</span></p>
+      <li class="all-item" data-project="nyt">
+        <p class="all-meta"><span class="all-area"></span><span>2025</span></p>
+        <h3><a href="#project-nyt">NYT Strands Solver</a></h3>
+        <p class="all-desc">Solver for the NYT Strands puzzle using word search, theme ranking and constraint satisfaction.</p>
+      </li>
+      <li class="all-item" data-project="ehr">
+        <p class="all-meta"><span class="all-area"></span><span>2025</span></p>
+        <h3><a href="#project-ehr">EHR Sync Platform</a></h3>
+        <p class="all-desc">Keeps patient health records consistent across multiple hospital systems in real time — so a doctor pulling up a chart always sees the latest information, regardless of which system updated it.</p>
+      </li>
+      <li class="all-item" data-project="image-processor">
+        <p class="all-meta"><span class="all-area"></span><span>2024</span></p>
         <h3><a href="#project-image-processor">ImagePro</a></h3>
         <p class="all-desc">A user-friendly image processing toolkit that simplified complex workflows into an accessible desktop tool — supports 10+ operations including compression, RGB/HSV/grayscale conversions, and matrix-based filtering across GUI, CLI, and batch script modes.</p>
       </li>
@@ -489,7 +470,6 @@
     </div>
 
     <ul class="detail-stack" aria-label="Tech stack"><li>python</li><li>pytorch</li><li>vllm</li><li>nvidia a100</li><li>tensor parallelism</li><li>expert parallelism</li></ul>
-    <nav class="pager" aria-label="More projects" data-pager></nav>
   </section>
 
   <section class="view" hidden id="project-moe-quantization">
@@ -528,7 +508,6 @@
     </div>
 
     <ul class="detail-stack" aria-label="Tech stack"><li>python</li><li>pytorch</li><li>transformers</li><li>huggingface</li><li>quantization</li></ul>
-    <nav class="pager" aria-label="More projects" data-pager></nav>
   </section>
 
   <section class="view" hidden id="project-group-captioning">
@@ -568,7 +547,6 @@
     </div>
 
     <ul class="detail-stack" aria-label="Tech stack"><li>typescript</li><li>webgpu</li><li>onnx runtime web</li><li>whisper</li><li>electra</li><li>pytorch</li><li>huggingface</li></ul>
-    <nav class="pager" aria-label="More projects" data-pager></nav>
   </section>
 
   <section class="view" hidden id="project-flowride">
@@ -607,7 +585,6 @@
     </div>
 
     <ul class="detail-stack" aria-label="Tech stack"><li>next.js</li><li>react</li><li>redux</li><li>express.js</li><li>rabbitmq</li><li>mongodb</li><li>docker</li><li>aws ecs</li></ul>
-    <nav class="pager" aria-label="More projects" data-pager></nav>
   </section>
 
   <section class="view" hidden id="project-regai">
@@ -647,7 +624,6 @@
     </div>                                             
 
     <ul class="detail-stack" aria-label="Tech stack"><li>fastapi</li><li>next.js</li><li>langgraph</li><li>mcp</li><li>faiss</li><li>chroma</li><li>postgresql</li><li>docker</li><li>gcp cloud run</li><li>github actions</li></ul>
-    <nav class="pager" aria-label="More projects" data-pager></nav>
   </section>
 
   <section class="view" hidden id="project-sous">
@@ -686,7 +662,6 @@
     </div>
 
     <ul class="detail-stack" aria-label="Tech stack"><li>fastapi</li><li>react</li><li>mysql</li><li>bert</li><li>llm</li><li>ner</li><li>huggingface</li></ul>
-    <nav class="pager" aria-label="More projects" data-pager></nav>
   </section>
 
   <section class="view" hidden id="project-nyt">
@@ -727,7 +702,6 @@
     </div>
 
     <ul class="detail-stack" aria-label="Tech stack"><li>python</li><li>sbert</li><li>trie</li><li>dfs</li><li>csp</li><li>dancing links</li><li>pygame</li></ul>
-    <nav class="pager" aria-label="More projects" data-pager></nav>
   </section>
 
   <section class="view" hidden id="project-inference-reliability">
@@ -767,7 +741,6 @@
     </div>
 
     <ul class="detail-stack" aria-label="Tech stack"><li>python</li><li>java</li><li>typescript</li><li>kubernetes</li><li>kafka</li><li>redis</li><li>postgresql</li><li>docker</li></ul>
-    <nav class="pager" aria-label="More projects" data-pager></nav>
   </section>
 
   <section class="view" hidden id="project-support-agent">
@@ -807,7 +780,6 @@
     </div>
 
     <ul class="detail-stack" aria-label="Tech stack"><li>node.js</li><li>react</li><li>mongodb</li><li>gemini api</li><li>pinecone</li><li>mcp</li><li>docker</li><li>gcp</li></ul>
-    <nav class="pager" aria-label="More projects" data-pager></nav>
   </section>
 
   <section class="view" hidden id="project-ehr">
@@ -846,7 +818,6 @@
     </div>
 
     <ul class="detail-stack" aria-label="Tech stack"><li>kafka</li><li>postgresql</li><li>airflow</li><li>docker</li></ul>
-    <nav class="pager" aria-label="More projects" data-pager></nav>
   </section>
 
   <section class="view" hidden id="project-rebalance">
@@ -886,7 +857,6 @@
     </div>
 
     <ul class="detail-stack" aria-label="Tech stack"><li>python</li><li>airflow</li><li>mlflow</li><li>dvc</li><li>docker</li><li>gcp</li><li>github actions</li></ul>
-    <nav class="pager" aria-label="More projects" data-pager></nav>
   </section>
 
   <section class="view" hidden id="project-image-processor">
@@ -925,7 +895,6 @@
     </div>
 
     <ul class="detail-stack" aria-label="Tech stack"><li>java</li><li>swing</li><li>mvc</li><li>command pattern</li><li>junit</li></ul>
-    <nav class="pager" aria-label="More projects" data-pager></nav>
   </section>
 </div>
 </main>

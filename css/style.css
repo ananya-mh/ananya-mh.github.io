@@ -80,7 +80,7 @@ img { display: block; max-width: 100%; }
 .skip-link:focus { top: 12px; color: var(--on-strong); }
 
 /* sections land below the sticky header */
-#top, .home-section, .guestbook, .view { scroll-margin-top: var(--header-h); }
+#top, .home-section, .about-band, .guestbook, .view { scroll-margin-top: var(--header-h); }
 
 /* ── Header (sticky) ── */
 
@@ -88,15 +88,16 @@ img { display: block; max-width: 100%; }
   position: sticky;
   top: 0;
   z-index: 60;
-  padding: 6px 28px;          /* thin: the 48px logo sets the height */
+  padding: 9.5px 28px;         /* 40px row + 2 x 9.5px + 1px border = 60px */
   background: var(--bg-90);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(29, 29, 27, 0.08);
 }
+/* the nav and Resume sit 28px from the window's right edge; the logo stays lined up with the
+   1240px content column (the left padding is the space beside that column) */
 .site-header-inner {
-  max-width: 1240px;
-  margin: 0 auto;
+  padding-left: max(0px, calc((100vw - 56px - 1240px) / 2));
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -108,7 +109,8 @@ img { display: block; max-width: 100%; }
   flex: none;
   margin-right: auto;
   width: 48px;
-  height: 48px;               /* 48x48 tap target */
+  height: 48px;               /* 48x48 tap target, reaching into the header's padding */
+  margin-block: -4px;         /* so the row stays at the nav pill's 40px */
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -119,7 +121,7 @@ img { display: block; max-width: 100%; }
 .site-logo svg { display: block; }
 .site-logo:hover { transform: rotate(-4deg); }
 .site-logo:active { transform: scale(0.94); }
-.site-logo:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.site-logo:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }  /* inside the thin bar */
 
 .pill-nav {
   display: flex;
@@ -132,7 +134,7 @@ img { display: block; max-width: 100%; }
   background: var(--white);
   border: 1.5px solid var(--ink);
   border-radius: 999px;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
 }
 .pill-nav::-webkit-scrollbar { display: none; }
@@ -148,8 +150,8 @@ img { display: block; max-width: 100%; }
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  min-height: 38px;           /* pill = 38 + 2x3 padding + border = the logo's 48px */
-  padding: 0 16px;
+  min-height: 32px;           /* pill = 32 + 2x3 padding + border = about 41px */
+  padding: 0 15px;
   border-radius: 999px;
   text-decoration: none;
   transition: background-color 0.15s, color 0.15s;
@@ -161,13 +163,13 @@ img { display: block; max-width: 100%; }
 .btn-ink {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 18px;
+  min-height: 36px;
+  padding: 0 16px;
   border-radius: 999px;
   background: var(--ink);
   color: var(--paper);
   text-decoration: none;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
   transition: transform 0.15s var(--spring);
 }
@@ -188,10 +190,12 @@ img { display: block; max-width: 100%; }
 
 .home-section { max-width: 1200px; margin: 0 auto; }
 
+/* one size for every homepage section heading (Experience, Projects, About, Contact, guestbook) */
 .section-title {
   font-family: var(--font-display);
   font-weight: 600;
-  line-height: 1;
+  font-size: clamp(40px, 5vw, 58px);
+  line-height: 1.05;
   letter-spacing: -0.01em;
 }
 
@@ -449,42 +453,8 @@ img { display: block; max-width: 100%; }
   animation: pop-in 0.2s var(--spring);
 }
 
-/* small mono section labels (Featured builds, Experience) */
-.mono-label {
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted-3);
-}
-
-/* featured builds */
-.featured { padding-top: 80px; display: flex; flex-direction: column; gap: 18px; }
-.featured-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
-.featured-all { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; }
-.featured-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-  gap: 24px;
-}
-.feature-card {
-  position: relative;
-  background: var(--white);
-  border: 2px solid var(--ink);
-  box-shadow: var(--hard);
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.feature-kind, .feature-stack { font-family: var(--font-mono); font-size: 12px; color: var(--muted-3); }
-.feature-kind { letter-spacing: 0.04em; text-transform: uppercase; }
-.feature-card h3 { font-family: var(--font-display); font-weight: 600; font-size: 26px; line-height: 1.05; }
-.feature-desc { flex: 1 1 auto; font-size: 16px; line-height: 1.45; }
-
 /* experience */
-.experience { padding: 72px 28px 40px; display: flex; flex-direction: column; gap: 18px; }
+.experience { padding: 32px 28px 40px; display: flex; flex-direction: column; gap: 28px; }
 .jobs { list-style: none; display: flex; flex-direction: column; gap: 24px; }
 .job {
   background: var(--white);
@@ -563,12 +533,11 @@ img { display: block; max-width: 100%; }
 /* ── Work: retro folder tabs ── */
 
 .work {
-  padding: 24px 28px 72px;
+  padding: 72px 28px 72px;
   display: flex;
   flex-direction: column;
   gap: 28px;
 }
-.work .section-title { font-size: clamp(44px, 5vw, 64px); }
 
 .tablist { display: flex; flex-wrap: wrap; align-items: flex-end; padding-left: 10px; }
 .tab {
@@ -592,10 +561,10 @@ img { display: block; max-width: 100%; }
 .tab[aria-selected="true"] { min-height: 56px; z-index: 2; }
 /* clip-path hides a normal outline, so the focus ring is drawn inside the tab */
 .tab:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; }
-.tab-inference, .panel-inference { background: var(--strong); color: var(--white); }
-.tab-systems, .panel-systems { background: var(--c1); }
-.tab-agents, .panel-agents { background: var(--c4); }
-.tab-ml, .panel-ml { background: var(--c2); }
+.tab-ai-infrastructure, .panel-ai-infrastructure { background: var(--strong); color: var(--white); }
+.tab-backend-systems, .panel-backend-systems { background: var(--c1); }
+.tab-agents-rag, .panel-agents-rag { background: var(--c4); }
+.tab-applied-ml, .panel-applied-ml { background: var(--c2); }
 
 .tabpanel {
   position: relative;
@@ -635,80 +604,71 @@ img { display: block; max-width: 100%; }
 
 /* ── About ── */
 
-.about {
-  padding: 72px 28px 80px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 56px;
-  align-items: center;
+/* full-width thin lines above and below; the row inside is centred */
+.about-band {
+  border-top: 1px solid rgba(29, 29, 27, 0.15);
+  border-bottom: 1px solid rgba(29, 29, 27, 0.15);
 }
-.about-text { flex: 1 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
-.about .section-title { font-size: clamp(52px, 6.4vw, 88px); letter-spacing: -0.02em; }
-.about-body { font-size: 20px; line-height: 1.6; color: var(--muted-2); }
-.about-facts { margin-top: 8px; border-top: 1px solid var(--rule); }
-.about-facts > div {
+/* heading across both columns; below it the text and the polaroid stack start on the same line.
+   The stack is sticky, so it stays in view while the paragraphs are read. One column on narrow screens */
+.about-inner {
+  --k: 1.4545;                  /* stack scale: 220px design x 1.4545 = 320px wide */
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px 28px;
   display: grid;
-  grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
-  gap: 16px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--rule);
-  align-items: baseline;
+  grid-template-columns: minmax(0, 660px) auto;
+  justify-content: space-between;   /* text on the shared left edge, stack on the right edge */
+  column-gap: clamp(64px, 8vw, 112px);   /* about 100px on a laptop; narrower windows keep 64px */
+  row-gap: 32px;
 }
-.about-facts dt { font-size: 16px; color: var(--muted); }
-.about-facts dd { font-size: 21px; font-weight: 600; }
+.about-title { grid-column: 1 / -1; grid-row: 1; }
+.about-text { grid-column: 1; grid-row: 2; }
+.about-stack-wrap {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;            /* so sticky has room to move within the section */
+  position: sticky;
+  top: 120px;                   /* below the sticky header */
+  margin-right: 24px;           /* the tilted back cards then end on the same right edge as the other sections */
+}
 
-.about-photos { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.photo-stack { position: relative; width: 100%; max-width: 380px; height: 470px; }
-.photo-under { position: absolute; background: var(--paper); box-shadow: 0 10px 22px rgba(29, 29, 27, 0.10); }
-.photo-under-1 { inset: 10px 6px 0; transform: rotate(-5deg); }
-.photo-under-2 { inset: 6px 4px 4px; transform: rotate(4deg); }
-.photo-top {
-  --r: -1.5deg;
+/* polaroid stack: one button; clicking moves the top card to the bottom.
+   Every size is the original 220px design times --k, so proportions and rotations stay the same */
+.about-stack-wrap { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.about-stack {
+  position: relative;
+  width: calc(220px * var(--k));
+  height: calc(300px * var(--k));
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.about-stack:focus-visible { outline-offset: 10px; }
+.stack-card {
   position: absolute;
   inset: 0;
-  background: var(--paper);
-  padding: 16px 16px 18px;
-  box-shadow: 0 14px 30px rgba(29, 29, 27, 0.16);
-  transform: rotate(var(--r));
-  transition: transform 0.18s var(--spring);
-}
-.photo-top.is-turning { animation: photo-turn 0.2s ease-in-out; }
-@keyframes photo-turn {
-  0%   { transform: rotate(var(--r)) scaleX(1); }
-  50%  { transform: rotate(var(--r)) scaleX(0.02); }
-  100% { transform: rotate(var(--r)) scaleX(1); }
-}
-.photo-frame { position: relative; height: 360px; background: var(--placeholder); }
-.photo-slot { height: 100%; }
-.photo-slot img { width: 100%; height: 100%; object-fit: cover; }
-.photo-placeholder {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  text-align: center;
-  font-size: 15px;
-  color: var(--muted-2);
+  flex-direction: column;
+  padding: calc(10px * var(--k)) calc(10px * var(--k)) 0;
+  background: var(--white);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
-.photo-flip {
-  position: absolute;
-  right: 18px;
-  top: 50%;
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  border: 0;
-  background: var(--c1);
-  box-shadow: 0 6px 14px rgba(29, 29, 27, 0.18);
-  cursor: pointer;
-  font-size: 17px;
-  font-weight: 500;
-  transition: transform 0.15s var(--spring);
-}
-.photo-flip:hover { transform: rotate(-8deg) scale(1.05); }
-.photo-flip:active { transform: scale(0.94); }
-.photo-top figcaption { font-size: 19px; margin-top: 14px; }
-.photo-count { font-size: 15px; color: var(--muted); }
+.stack-photo { flex: none; display: block; height: calc(240px * var(--k)); overflow: hidden; background: var(--placeholder); }
+.stack-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.stack-caption { flex: 1 1 auto; display: flex; align-items: center; padding: 0 2px; font-size: max(14px, calc(11px * var(--k))); text-align: left; color: var(--ink); }
+/* resting positions: the back cards' edges peek out */
+.stack-card[data-pos="0"] { z-index: 3; transform: rotate(-3deg); box-shadow: 0 8px 20px rgba(29, 29, 27, 0.18); }
+.stack-card[data-pos="1"] { z-index: 2; transform: translate(calc(8px * var(--k)), calc(4px * var(--k))) rotate(4deg); box-shadow: 0 4px 12px rgba(29, 29, 27, 0.12); }
+.stack-card[data-pos="2"] { z-index: 1; transform: translate(calc(-8px * var(--k)), calc(6px * var(--k))) rotate(-8deg); box-shadow: 0 4px 12px rgba(29, 29, 27, 0.12); }
+.stack-card[data-pos="3"] { z-index: 0; transform: translate(calc(2px * var(--k)), calc(8px * var(--k))) rotate(1deg); box-shadow: 0 4px 12px rgba(29, 29, 27, 0.12); }  /* fourth card, tucked behind */
+.stack-count { font-size: 14px; color: var(--muted); }
+
+/* text */
+.about-text { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.about-text p { font-size: 19px; line-height: 1.6; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 
 /* ── Contact ── */
 
@@ -717,10 +677,9 @@ img { display: block; max-width: 100%; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 28px;
   text-align: center;
 }
-.contact .section-title { font-size: clamp(40px, 5vw, 60px); }
 .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; font-size: 18px; font-weight: 500; }
 
 /* ── Guestbook ── */
@@ -729,16 +688,15 @@ img { display: block; max-width: 100%; }
 .guestbook-inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 64px 28px 72px;
+  padding: 40px 28px 48px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   text-align: center;
 }
-.guestbook .section-title { font-size: 36px; line-height: 1.1; }
-.guestbook-sub { font-size: 17px; color: var(--muted-2); }
-.note-toggle { min-height: 46px; padding: 0 20px; font-size: 17px; font-weight: 500; }
+.guestbook-sub { font-size: 15px; color: var(--muted-2); }
+.note-toggle { min-height: 44px; padding: 0 18px; font-size: 15px; font-weight: 500; }
 
 .note-form {
   width: 260px;
@@ -911,29 +869,26 @@ img { display: block; max-width: 100%; }
 .paper-abstract { font-size: 16px; line-height: 1.55; margin-bottom: 16px; }
 .paper-card .detail-links { margin-bottom: 0; }
 
-/* previous / next project */
-.pager {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  margin-top: 48px;
+/* all projects: filter by area (js/main.js) */
+.all-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.filter-chip {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.15s var(--spring);
 }
-.pager-link {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 16px 18px;
-  background: var(--white);
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-  text-decoration: none;
-  transition: transform 0.15s var(--spring), box-shadow 0.15s;
-}
-.pager-link:hover { color: var(--ink); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
-.pager-link:active { transform: translate(0, 0); box-shadow: 2px 2px 0 var(--ink); }
-.pager-next { grid-column: 2; text-align: right; }
-.pager-dir { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-3); }
-.pager-title { font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 1.15; }
+.filter-chip:hover { background: rgba(29, 29, 27, 0.06); }
+.filter-chip:active { transform: scale(0.97); }
+.filter-chip[aria-pressed="true"],
+.filter-chip[aria-pressed="true"]:hover { background: var(--strong); border-color: var(--strong); color: var(--on-strong); }
+@media (prefers-reduced-motion: reduce) { .filter-chip { transition: none; } .filter-chip:active { transform: none; } }
 
 /* all projects list */
 .all-list { list-style: none; display: flex; flex-direction: column; gap: 18px; }
@@ -951,6 +906,11 @@ img { display: block; max-width: 100%; }
 .all-item h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.15; }
 .all-item h3 a { text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .all-desc { font-size: 16px; line-height: 1.5; color: var(--muted-2); }
+/* cards with a Details page open it on a click anywhere (js/main.js) */
+.card-clickable { cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+.card-clickable:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+.all-item.card-clickable:hover { box-shadow: 6px 6px 0 var(--ink); }
+@media (prefers-reduced-motion: reduce) { .card-clickable, .card-clickable:hover { transition: none; transform: none; } }
 .all-item .card-btn { margin-top: 6px; }
 
 /* ── Cat dialog ── */
@@ -1035,6 +995,16 @@ img { display: block; max-width: 100%; }
   .has-cursor-dot input, .has-cursor-dot textarea { cursor: text; }
 }
 
+/* desktop and tablet: at 100% zoom the first screen is just the pinboard; Experience
+   starts below the fold. (Phones stack the cards taller than the screen anyway.) */
+@media (min-width: 761px) {
+  .collage {
+    min-height: calc(100vh - var(--header-h) - 56px);   /* 56px = the board's top padding */
+    min-height: calc(100svh - var(--header-h) - 56px);
+    align-content: center;
+  }
+}
+
 /* ── Responsive ── */
 
 @media (max-width: 1239px) {
@@ -1045,9 +1015,8 @@ img { display: block; max-width: 100%; }
 }
 
 @media (max-width: 760px) {
-  .site-header { padding: 4px 12px; }
+  .site-header { padding: 9.5px 12px; }
   .site-header-inner { gap: 8px; }
-  .pill-nav { padding: 3px; font-size: 16px; }
   .pill-nav a { padding: 0 12px; }
   .btn-ink { padding: 0 14px; }
 
@@ -1063,53 +1032,48 @@ img { display: block; max-width: 100%; }
   .card-polaroid img { height: auto; aspect-ratio: 1; }
   .card-chips { margin-left: 0; }
 
-  .featured { padding-top: 56px; }
-  .experience { padding: 56px 16px 32px; }
+  .experience { padding: 24px 16px 32px; }
   .job { padding: 20px 18px; }
 
-  .work { padding: 24px 16px 56px; }
+  .work { padding: 56px 16px 56px; }
   .tablist { padding-left: 4px; }
   .tab { min-height: 40px; padding: 0 20px; font-size: 13px; }
   .tab[aria-selected="true"] { min-height: 48px; }
   .tabpanel { padding: 20px 16px; }
 
-  .about { padding: 56px 16px 64px; gap: 40px; }
-  .about-text, .about-photos { flex-basis: 100%; }
-  .about-body { font-size: 18px; }
-  .about-facts > div { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
-  .about-facts dd { font-size: 19px; }
-  .photo-stack { height: 400px; }
-  .photo-frame { height: 300px; }
-  .photo-flip { width: 68px; height: 68px; right: 12px; }
+  .about-inner { --k: 1.1818; grid-template-columns: minmax(0, 1fr); padding: 56px 16px; row-gap: 28px; }  /* stack 260px wide */
+  .about-stack-wrap { grid-column: 1; grid-row: 2; justify-self: center; position: static; margin-right: 0; }  /* above the text, not sticky */
+  .about-text { grid-column: 1; grid-row: 3; }
+  .about-text p { font-size: 18px; }
 
   .contact { padding: 48px 16px 72px; }
-  .guestbook-inner { padding: 48px 16px 56px; }
+  .guestbook-inner { padding: 32px 16px 40px; }
 
   .views { padding: 28px 16px 64px; }
   .case-study-summary { font-size: 20px; padding: 18px; }
-  .pager { grid-template-columns: 1fr; }
-  .pager-next { grid-column: auto; }
 }
 
-/* phones: four nav items and the Resume button don't fit on one line, and a two-row sticky
-   header takes too much of the screen, so the header drops its Resume button here
-   (the status card and education card at the top of the page both link to it) */
+/* phones: the taller header, so the Resume button stays.
+   Row 1: logo on the left, Resume on the right. Row 2: the nav, full width. */
 @media (max-width: 560px) {
-  .site-header .btn-ink { display: none; }
+  .site-header { padding: 10px 12px; }
+  .site-header-inner { flex-wrap: wrap; row-gap: 8px; }
+  .site-logo { margin-block: 0; }
+  .btn-ink { order: 1; min-height: 44px; padding: 0 16px; font-size: 16px; }
+  .pill-nav { order: 2; flex-basis: 100%; justify-content: center; padding: 4px; font-size: 16px; }
+  .pill-nav a { min-height: 40px; padding: 0 12px; }
+}
+
+/* common phones (375-400px): tighter nav so the four items fit on their row */
+@media (max-width: 400px) {
   .pill-nav { font-size: 15px; }
   .pill-nav a { padding: 0 9px; }
 }
 
-/* common phones (375-400px): tighter nav so logo + four items fit without scrolling */
-@media (max-width: 400px) {
-  .pill-nav { font-size: 14px; }
-  .pill-nav a { padding: 0 7px; }
-}
-
-/* smallest phones: keep the nav on one line */
+/* smallest phones */
 @media (max-width: 360px) {
   .copied-pill { position: static; }  /* no free space above: it sits under the address */
-  .site-header { padding: 4px 10px; }
+  .site-header { padding: 8px 10px; }
   .pill-nav { font-size: 14px; }
   .pill-nav a { padding: 0 6px; }
 }
@@ -1117,14 +1081,13 @@ img { display: block; max-width: 100%; }
 /* ── Reduced motion: no lifts, flips, pops, turns or fades ── */
 
 @media (prefers-reduced-motion: reduce) {
-  .lift, .site-logo, .cat-frame, .cat-frame .cat-peek, .btn-strong, .btn-ink, .pill, .card-btn, .detail-links a, .pager-link,
-  .back-link, .photo-top, .photo-flip, .tab { transition: none; }
+  .lift, .site-logo, .cat-frame, .cat-frame .cat-peek, .btn-strong, .btn-ink, .pill, .card-btn, .detail-links a,
+  .back-link, .stack-card, .tab { transition: none; }
   .lift:hover, .lift:active { transform: rotate(var(--r, 0deg)); }
   .cat-wrap > .card:hover + .cat-frame { transform: rotate(var(--cat-r)); }
   .cat-frame .cat-peek:hover, .cat-frame .cat-peek:active { transform: none; }
   .site-logo:hover, .site-logo:active, .btn-strong:active, .btn-ink:hover, .btn-ink:active, .pill:active, .back-link:active,
-  .photo-flip:hover, .photo-flip:active { transform: none; }
-  .card-btn:hover, .detail-links a:hover, .pager-link:hover,
-  .card-btn:active, .detail-links a:active, .pager-link:active { transform: none; }
-  .note, .copied-pill, .popup-box, #home-view, .view, .photo-top.is-turning { animation: none; }
+  .card-btn:hover, .detail-links a:hover,
+  .card-btn:active, .detail-links a:active { transform: none; }
+  .note, .copied-pill, .popup-box, #home-view, .view { animation: none; }
 }
